@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer Profile – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <style>
+    .profile-banner {
+      background: linear-gradient(135deg, #FAF8F4 0%, #F5F3FF 100%);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .profile-details-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .portfolio-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .portfolio-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .portfolio-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: var(--color-bg);
+    }
+    @media (max-width: 900px) {
+      .profile-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Profile Hero Banner -->
+    <div class="profile-banner">
+      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <div class="user-avatar" id="profAvatar" style="width: 100px; height: 100px; font-size: 2.5rem; border: 3px solid white; box-shadow: var(--shadow-md);">
+          U
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+            <h1 id="profName" style="font-size: 1.85rem; font-weight: 800;">Student Name</h1>
+            <span id="profAvailBadge" class="status-pill available">Available</span>
+          </div>
+          <div id="profRole" style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem; margin-bottom: 0.25rem;">
+            Full Stack Developer
+          </div>
+          <div id="profCollege" style="color: var(--color-text-muted); font-size: 0.88rem;">
+            Apex Institute of Technology • 3rd Year
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="profActionButtons" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <!-- Injected depending on profile owner or visitor -->
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="profile-details-grid">
+      <!-- Left Column: About, Skills, Portfolios, and Reviews -->
+      <div>
+        <!-- About Section -->
+        <div class="card" style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">About Student</h2>
+          <p id="profBio" style="font-size: 0.95rem; color: var(--color-text-main); line-height: 1.7;">
+            Passionate student developer and designer...
+          </p>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="card" style="margin-bottom: 1.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 700;">Skills & Expertise</h2>
+            <button id="addSkillTriggerBtn" onclick="openAddSkillModal()" class="btn btn-secondary btn-sm" style="display: none;">+ Add Skill</button>
+          </div>
+          <div class="skill-tags" id="profSkillsList">
+            <!-- Skills inserted here -->
+          </div>
+        </div>
+
+        <!-- Portfolio Showcase -->
+        <div class="card" style="margin-bottom: 1.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <h2 style="font-size: 1.25rem; font-weight: 700;">Portfolio & Previous Projects</h2>
+              <p style="font-size: 0.82rem; color: var(--color-text-muted);">Real projects delivered for campus events and clubs</p>
+            </div>
+            <button id="addPortfolioTriggerBtn" onclick="openAddPortfolioModal()" class="btn btn-secondary btn-sm" style="display: none;">+ Add Project</button>
+          </div>
+
+          <div class="portfolio-grid" id="profPortfoliosContainer">
+            <!-- Portfolios inserted here -->
+          </div>
+        </div>
+
+        <!-- Client Reviews Section -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <div>
+              <h2 style="font-size: 1.25rem; font-weight: 700;">Verified Campus Reviews</h2>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                <span style="color: #F59E0B; font-weight: 800; font-size: 1.15rem;" id="profAvgRating">★ 5.0</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-muted);" id="profReviewCount">(0 reviews)</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="profReviewsList" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Reviews inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Quick Stats, Rates, & Campus Badges -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Pricing & Availability Card -->
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Pricing & Terms</h3>
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 600;">Standard Rate</div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--color-text-main);" id="profRate">₹350 / hr</div>
+          </div>
+          <div style="margin-bottom: 1.25rem;">
+            <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 600;">Completed Projects</div>
+            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-text-main);" id="profCompletedCount">8 Projects</div>
+          </div>
+          <div style="padding-top: 1rem; border-top: 1px solid var(--color-border-light); font-size: 0.82rem; color: var(--color-text-muted);">
+            ⚡ Reliable student communicator with zero ghosting policy.
+          </div>
+        </div>
+
+        <!-- Campus Badges -->
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Campus Badges</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 1.5rem;">🏆</span>
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 700;">Campus Verified</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Active college email registered</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 1.5rem;">⭐</span>
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 700;">Fest Contributor</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Delivered official college event assets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile</h3>
+        <button class="modal-close-btn" onclick="closeEditModal()">&times;</button>
+      </div>
+
+      <form id="editProfileForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="editFullName">Full Name <span class="required">*</span></label>
+          <input type="text" id="editFullName" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editRole">Headline / Specialization</label>
+          <input type="text" id="editRole" class="form-control" placeholder="e.g. Full Stack Web Developer & UI Designer">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editCollege">College / Institute</label>
+          <input type="text" id="editCollege" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editBio">Introduction Bio</label>
+          <textarea id="editBio" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="editHourlyRate">Hourly Rate (₹)</label>
+            <input type="number" id="editHourlyRate" class="form-control" min="100">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editAvailability">Availability Status</label>
+            <select id="editAvailability" class="form-control">
+              <option value="Available">Available</option>
+              <option value="Busy">Busy</option>
+              <option value="Unavailable">Unavailable</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editPic">Profile Image URL</label>
+          <input type="text" id="editPic" class="form-control" placeholder="https://...">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Portfolio Modal -->
+  <div class="modal-overlay" id="addPortfolioModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Portfolio Work</h3>
+        <button class="modal-close-btn" onclick="closePortfolioModal()">&times;</button>
+      </div>
+
+      <form id="addPortfolioForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="portTitle">Project / Work Title <span class="required">*</span></label>
+          <input type="text" id="portTitle" class="form-control" placeholder="e.g. Annual Cultural Fest Teaser Reel" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="portDesc">Short Description</label>
+          <textarea id="portDesc" class="form-control" rows="2" placeholder="Explain what you built or designed..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="portLink">Live Demo or Behance/GitHub URL</label>
+          <input type="url" id="portLink" class="form-control" placeholder="https://github.com/...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="portImage">Showcase Image URL</label>
+          <input type="text" id="portImage" class="form-control" placeholder="https://images.unsplash.com/... or paste image link">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closePortfolioModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Portfolio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    let profileUser = null;
+    let isOwnProfile = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const userId = urlParams.get('id');
+      const currentUser = Auth.getCurrentUser();
+
+      if (!userId && !currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const targetId = userId || (currentUser ? currentUser.id : null);
+      profileUser = Users.getById(targetId);
+
+      if (!profileUser) {
+        alert('Student profile not found.');
+        window.location.href = 'browse-freelancers.html';
+        return;
+      }
+
+      isOwnProfile = currentUser && currentUser.id === profileUser.id;
+      renderProfile();
+    });
+
+    function renderProfile() {
+      document.getElementById('profName').textContent = profileUser.fullName;
+      document.getElementById('profRole').textContent = profileUser.role || profileUser.course;
+      document.getElementById('profCollege').textContent = `${profileUser.college} • ${profileUser.yearOfStudy || 'Student'}`;
+      document.getElementById('profBio').textContent = profileUser.bio || 'Student at campus eager to collaborate on technical and creative projects.';
+      document.getElementById('profRate').textContent = `₹${profileUser.hourlyRate || 300} / hr`;
+      document.getElementById('profCompletedCount').textContent = `${profileUser.completedProjectsCount || 0} Projects`;
+
+      // Avatar
+      const av = document.getElementById('profAvatar');
+      if (profileUser.profilePicture) {
+        av.innerHTML = `<img src="${profileUser.profilePicture}" alt="${profileUser.fullName}">`;
+      } else {
+        av.textContent = profileUser.fullName.charAt(0);
+      }
+
+      // Availability badge
+      const availBadge = document.getElementById('profAvailBadge');
+      const availClass = (profileUser.availability || 'Available').toLowerCase();
+      availBadge.className = `status-pill ${availClass}`;
+      availBadge.innerHTML = `<span class="status-indicator ${availClass}"></span> ${profileUser.availability || 'Available'}`;
+
+      // Action Buttons
+      const actionArea = document.getElementById('profActionButtons');
+      const addSkillBtn = document.getElementById('addSkillTriggerBtn');
+      const addPortBtn = document.getElementById('addPortfolioTriggerBtn');
+
+      if (isOwnProfile) {
+        actionArea.innerHTML = `
+          <button onclick="openEditModal()" class="btn btn-primary btn-sm">✏️ Edit Profile</button>
+          <a href="settings.html" class="btn btn-secondary btn-sm">⚙️ Account Settings</a>
+        `;
+        addSkillBtn.style.display = 'inline-flex';
+        addPortBtn.style.display = 'inline-flex';
+      } else {
+        actionArea.innerHTML = `
+          <a href="messages.html?partnerId=${profileUser.id}" class="btn btn-primary btn-sm">💬 Send Message</a>
+          <a href="browse-gigs.html" class="btn btn-secondary btn-sm">Offer a Gig</a>
+        `;
+        addSkillBtn.style.display = 'none';
+        addPortBtn.style.display = 'none';
+      }
+
+      // Skills List
+      renderSkills();
+
+      // Portfolio Items
+      renderPortfolios();
+
+      // Reviews
+      renderReviews();
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('profSkillsList');
+      const skills = profileUser.skills || [];
+      if (skills.length === 0) {
+        container.innerHTML = `<span style="font-size:0.85rem; color:var(--color-text-muted);">No skills listed yet.</span>`;
+        return;
+      }
+      container.innerHTML = skills.map(s => `
+        <span class="skill-tag" style="display:inline-flex; align-items:center; gap:6px;">
+          ${s}
+          ${isOwnProfile ? `<span onclick="removeSkill('${s}')" style="cursor:pointer; font-weight:bold; color:var(--color-danger);">&times;</span>` : ''}
+        </span>
+      `).join('');
+    }
+
+    function renderPortfolios() {
+      const container = document.getElementById('profPortfoliosContainer');
+      const list = profileUser.portfolios || [];
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 2rem; text-align: center; background: var(--color-bg); border-radius: var(--radius-md);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎨</div>
+            <div style="font-size: 0.9rem; font-weight: 600;">No portfolio items yet</div>
+            <div style="font-size: 0.8rem; color: var(--color-text-muted);">
+              ${isOwnProfile ? 'Click "+ Add Project" to showcase past posters, code, or videos.' : 'This student hasn\'t added portfolio items yet.'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(p => `
+        <div class="portfolio-card">
+          <img src="${p.image}" alt="${p.title}" class="portfolio-img">
+          <div style="padding: 1rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">${p.title}</h4>
+            <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 0.75rem; line-height: 1.4;">${p.desc || ''}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:0.2rem 0.5rem;">Live Link ↗</a>` : '<span></span>'}
+              ${isOwnProfile ? `<button onclick="removePortfolio('${p.id}')" style="color:var(--color-danger); font-size:0.75rem; font-weight:600;">Delete</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('profReviewsList');
+      const reviews = Reviews.getByFreelancer(profileUser.id);
+      
+      document.getElementById('profReviewCount').textContent = `(${reviews.length} reviews)`;
+      if (reviews.length > 0) {
+        const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+        document.getElementById('profAvgRating').textContent = `★ ${avg}`;
+      }
+
+      if (reviews.length === 0) {
+        container.innerHTML = `<div style="font-size:0.85rem; color:var(--color-text-muted);">No reviews posted yet. Reviews appear once completed projects are verified.</div>`;
+        return;
+      }
+
+      container.innerHTML = reviews.map(r => `
+        <div style="padding: 1rem; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border-light);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <span style="font-weight: 700; font-size: 0.92rem;">${r.clientName}</span>
+            <span style="color: #F59E0B; font-weight: 700; font-size: 0.88rem;">${'★'.repeat(r.rating)}</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--color-text-main); margin-bottom: 0.35rem; line-height: 1.5;">"${r.feedback}"</p>
+          <span style="font-size: 0.72rem; color: var(--color-text-light);">${new Date(r.createdAt).toLocaleDateString()}</span>
+        </div>
+      `).join('');
+    }
+
+    // Modal controls
+    function openEditModal() {
+      document.getElementById('editFullName').value = profileUser.fullName || '';
+      document.getElementById('editRole').value = profileUser.role || '';
+      document.getElementById('editCollege').value = profileUser.college || '';
+      document.getElementById('editBio').value = profileUser.bio || '';
+      document.getElementById('editHourlyRate').value = profileUser.hourlyRate || 300;
+      document.getElementById('editAvailability').value = profileUser.availability || 'Available';
+      document.getElementById('editPic').value = profileUser.profilePicture || '';
+      document.getElementById('editProfileModal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editProfileModal').classList.remove('active');
+    }
+
+    document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        fullName: document.getElementById('editFullName').value.trim(),
+        role: document.getElementById('editRole').value.trim(),
+        college: document.getElementById('editCollege').value.trim(),
+        bio: document.getElementById('editBio').value.trim(),
+        hourlyRate: parseInt(document.getElementById('editHourlyRate').value, 10),
+        availability: document.getElementById('editAvailability').value,
+        profilePicture: document.getElementById('editPic').value.trim()
+      };
+
+      Users.updateProfile(profileUser.id, updated);
+      profileUser = Users.getById(profileUser.id);
+      closeEditModal();
+      showToast('Profile updated successfully! ✅', 'success');
+      renderProfile();
+    });
+
+    function openAddSkillModal() {
+      const skillName = prompt('Enter new skill name (e.g. Flutter, SEO Copywriting, Video Editing):');
+      if (skillName && skillName.trim()) {
+        const skills = profileUser.skills || [];
+        if (!skills.includes(skillName.trim())) {
+          skills.push(skillName.trim());
+          Users.updateProfile(profileUser.id, { skills });
+          profileUser = Users.getById(profileUser.id);
+          renderSkills();
+          showToast(`Added skill "${skillName.trim()}"`, 'success');
+        }
+      }
+    }
+
+    function removeSkill(skill) {
+      if (confirm(`Remove "${skill}" from your skills?`)) {
+        let skills = profileUser.skills || [];
+        skills = skills.filter(s => s !== skill);
+        Users.updateProfile(profileUser.id, { skills });
+        profileUser = Users.getById(profileUser.id);
+        renderSkills();
+      }
+    }
+
+    function openAddPortfolioModal() {
+      document.getElementById('addPortfolioModal').classList.add('active');
+    }
+
+    function closePortfolioModal() {
+      document.getElementById('addPortfolioModal').classList.remove('active');
+    }
+
+    document.getElementById('addPortfolioForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('portTitle').value.trim();
+      const desc = document.getElementById('portDesc').value.trim();
+      const link = document.getElementById('portLink').value.trim();
+      const image = document.getElementById('portImage').value.trim();
+
+      if (!title) return;
+
+      Users.addPortfolioItem(profileUser.id, { title, desc, link, image });
+      profileUser = Users.getById(profileUser.id);
+      closePortfolioModal();
+      showToast('Portfolio project added! 🎨', 'success');
+      renderPortfolios();
+    });
+
+    function removePortfolio(id) {
+      if (confirm('Delete this portfolio project?')) {
+        Users.removePortfolioItem(profileUser.id, id);
+        profileUser = Users.getById(profileUser.id);
+        renderPortfolios();
+      }
+    }
+  </script>
+</body>
+</html>

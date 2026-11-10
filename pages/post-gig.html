@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Campus Gig – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/auth.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <div style="max-width: 780px; margin: 0 auto;">
+      <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.35rem;">Post a New Campus Gig 📢</h1>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          Connect with talented peer student developers, designers, video creators, or writers for your club event, society, or startup.
+        </p>
+      </div>
+
+      <div class="card" style="box-shadow: var(--shadow-md);">
+        <form id="postGigForm" novalidate>
+          <!-- Project Title -->
+          <div class="form-group">
+            <label class="form-label" for="gigTitle">Gig / Project Title <span class="required">*</span></label>
+            <input type="text" id="gigTitle" class="form-control" placeholder="e.g. Design 3 Fest Banner Variants and Social Media Posts" required>
+            <div class="invalid-feedback">A clear gig title is required.</div>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label class="form-label" for="gigCategory">Category <span class="required">*</span></label>
+            <select id="gigCategory" class="form-control" required>
+              <option value="" disabled selected>Select a domain category</option>
+              <option value="Web Development">Web Development</option>
+              <option value="App Development">App Development</option>
+              <option value="Graphic Designing">Graphic Designing</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Content Writing">Content Writing</option>
+              <option value="Photography">Photography</option>
+              <option value="UI/UX Designing">UI/UX Designing</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+              <option value="Data Entry">Data Entry</option>
+              <option value="Academic and Technical Assistance">Academic and Technical Assistance</option>
+            </select>
+            <div class="invalid-feedback">Please choose a category.</div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label" for="gigDescription">Detailed Requirements & Scope <span class="required">*</span></label>
+            <textarea id="gigDescription" class="form-control" rows="5" placeholder="Specify deliverables, style preferences, assets provided, and expectations..." required></textarea>
+            <div class="invalid-feedback">Please describe the requirements and scope.</div>
+          </div>
+
+          <!-- Required Skills -->
+          <div class="form-group">
+            <label class="form-label" for="gigSkills">Required Skills (comma-separated) <span class="required">*</span></label>
+            <input type="text" id="gigSkills" class="form-control" placeholder="e.g. Photoshop, Illustrator, Poster Design, Typography" required>
+            <div class="invalid-feedback">At least one required skill must be listed.</div>
+          </div>
+
+          <!-- Budget & Deadline Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="gigBudget">Budget (₹ INR) <span class="required">*</span></label>
+              <input type="number" id="gigBudget" class="form-control" placeholder="e.g. 2500" min="100" required>
+              <div class="invalid-feedback">Budget must be a positive number.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="gigDeadline">Project Deadline <span class="required">*</span></label>
+              <input type="date" id="gigDeadline" class="form-control" required>
+              <div class="invalid-feedback">Deadline must be a future date.</div>
+            </div>
+          </div>
+
+          <!-- Project Type & Freelancers Count -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="gigProjectType">Payment Structure</label>
+              <select id="gigProjectType" class="form-control">
+                <option value="Fixed Price" selected>Fixed Price Project</option>
+                <option value="Hourly">Hourly / Milestone Based</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="gigFreelancersCount">Freelancers Needed</label>
+              <input type="number" id="gigFreelancersCount" class="form-control" value="1" min="1" max="10">
+            </div>
+          </div>
+
+          <div style="background: var(--color-bg); padding: 1rem; border-radius: var(--radius-md); margin: 1.5rem 0; font-size: 0.85rem; color: var(--color-text-muted);">
+            💡 <strong>Tip for Campus Organizers:</strong> Student freelancers respond fastest when requirements are transparent and project deadlines are realistic.
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+            <a href="browse-gigs.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary btn-lg">Publish Campus Gig 🚀</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+
+      // Set min date for deadline picker to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('gigDeadline').min = tomorrow.toISOString().split('T')[0];
+    });
+
+    document.getElementById('postGigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      Validation.clearAllErrors(e.target);
+
+      const title = document.getElementById('gigTitle');
+      const cat = document.getElementById('gigCategory');
+      const desc = document.getElementById('gigDescription');
+      const skills = document.getElementById('gigSkills');
+      const budget = document.getElementById('gigBudget');
+      const deadline = document.getElementById('gigDeadline');
+      const pType = document.getElementById('gigProjectType');
+      const fCount = document.getElementById('gigFreelancersCount');
+
+      let isValid = true;
+
+      if (!title.value.trim()) { Validation.showError(title, 'Title is required.'); isValid = false; }
+      if (!cat.value) { Validation.showError(cat, 'Please select a category.'); isValid = false; }
+      if (!desc.value.trim() || desc.value.trim().length < 15) { 
+        Validation.showError(desc, 'Please provide a detailed description (at least 15 chars).'); 
+        isValid = false; 
+      }
+      if (!skills.value.trim()) { Validation.showError(skills, 'Required skills are mandatory.'); isValid = false; }
+      if (!Validation.isPositiveNumber(budget.value)) { Validation.showError(budget, 'Valid positive budget required.'); isValid = false; }
+      if (!Validation.isFutureDate(deadline.value)) { Validation.showError(deadline, 'Deadline must be a future date.'); isValid = false; }
+
+      if (!isValid) return;
+
+      const result = Gigs.create({
+        title: title.value,
+        category: cat.value,
+        description: desc.value,
+        requiredSkills: skills.value,
+        budget: budget.value,
+        deadline: deadline.value,
+        projectType: pType.value,
+        freelancersNeeded: fCount.value
+      });
+
+      if (result.success) {
+        showToast('Gig posted successfully! 🎉', 'success');
+        setTimeout(() => {
+          window.location.href = `gig-details.html?id=${result.gig.id}`;
+        }, 600);
+      } else {
+        showToast(result.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

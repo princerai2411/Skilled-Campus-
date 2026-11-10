@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gig Details – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <style>
+    .gig-detail-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .gig-detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Breadcrumb -->
+    <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+      <a href="browse-gigs.html" style="color: var(--color-primary);">← Back to All Gigs</a> / <span id="gigBreadcrumbTitle">Gig Details</span>
+    </div>
+
+    <div class="gig-detail-layout">
+      <!-- Left Column: Details & Description -->
+      <div>
+        <div class="card" style="margin-bottom: 1.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <span class="badge badge-primary" id="detailCategory">Web Development</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <span class="badge badge-success" id="detailStatus">Open</span>
+              <button id="detailBookmarkBtn" class="btn btn-secondary btn-sm" onclick="toggleCurrentBookmark()">
+                ⭐ Save
+              </button>
+            </div>
+          </div>
+
+          <h1 id="detailTitle" style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25;">
+            Gig Title Loading...
+          </h1>
+
+          <div style="display: flex; gap: 1.5rem; color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <span>📅 Posted: <strong id="detailPostedDate">--</strong></span>
+            <span>⏳ Deadline: <strong id="detailDeadline">--</strong></span>
+            <span>👥 Applicants: <strong id="detailApplicantsCount">0</strong></span>
+          </div>
+
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">Project Description</h3>
+          <p id="detailDescription" style="color: var(--color-text-main); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.75rem; white-space: pre-line;">
+            Loading description...
+          </p>
+
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">Required Skills</h3>
+          <div class="skill-tags" id="detailSkills" style="margin-bottom: 1.75rem;">
+            <!-- Skills tags -->
+          </div>
+
+          <div id="ownerActionsBox" style="display: none; padding: 1rem; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-top: 1.5rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">👑 You are the author of this gig</h4>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="my-applications.html" id="viewApplicantsBtn" class="btn btn-primary btn-sm">Review Submitted Proposals</a>
+              <button onclick="handleCloseGig()" class="btn btn-secondary btn-sm">Close Applications</button>
+              <button onclick="handleDeleteGig()" class="btn btn-danger btn-sm">Delete Gig</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safety & Honor Code Info -->
+        <div class="card" style="background: #FAF9FF; border-color: #E2DCFD;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--color-primary);">Student Collaboration Code</h4>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+            All projects on Skilledcampus follow peer milestone standards. Transparent requirements and polite peer communication make campus collaboration seamless.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Client Card & Application Action Box -->
+      <div>
+        <!-- Budget & Action Card -->
+        <div class="card" style="margin-bottom: 1.5rem; text-align: center;">
+          <div style="font-size: 0.82rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 0.25rem;">
+            Offered Campus Budget
+          </div>
+          <div id="detailBudget" style="font-size: 2.2rem; font-weight: 800; color: var(--color-text-main); margin-bottom: 0.25rem;">
+            ₹0
+          </div>
+          <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 1.5rem;" id="detailProjectType">
+            Fixed Price Project
+          </div>
+
+          <!-- Dynamic Action Buttons -->
+          <div id="applyActionArea">
+            <button id="openApplyModalBtn" class="btn btn-primary btn-lg" style="width: 100%;" onclick="openApplyModal()">
+              Apply for this Gig 🚀
+            </button>
+          </div>
+        </div>
+
+        <!-- Poster (Client) Profile Box -->
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Client / Club Info</h3>
+          <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
+            <div class="user-avatar" id="clientAvatar" style="width: 48px; height: 48px; font-size: 1.2rem;">
+              C
+            </div>
+            <div>
+              <div id="clientName" style="font-weight: 700; font-size: 1.05rem;">Student Name</div>
+              <div id="clientCollege" style="font-size: 0.8rem; color: var(--color-text-muted);">College Name</div>
+            </div>
+          </div>
+          <a id="clientProfileLink" href="#" class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 0.5rem;">
+            View Client Profile
+          </a>
+          <button id="contactClientBtn" onclick="openMessageDialog()" class="btn btn-outline-primary btn-sm" style="width: 100%;">
+            💬 Send Direct Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Apply Modal Dialog -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Apply for Gig</h3>
+        <button class="modal-close-btn" onclick="closeApplyModal()">&times;</button>
+      </div>
+
+      <form id="applyForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="appIntro">Short Introduction / Cover Note <span class="required">*</span></label>
+          <textarea id="appIntro" class="form-control" rows="3" placeholder="Explain why you are excited to take on this gig..." required></textarea>
+          <div class="invalid-feedback">Please share a short introductory note.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="appSkills">Relevant Skills for this Gig <span class="required">*</span></label>
+          <input type="text" id="appSkills" class="form-control" placeholder="e.g. React, Tailwind CSS, Responsive Design" required>
+          <div class="invalid-feedback">Relevant skills are required.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="appExperience">Previous Work / Similar Experience <span class="required">*</span></label>
+          <textarea id="appExperience" class="form-control" rows="2" placeholder="Mention past club events, websites, or portfolio samples you built..." required></textarea>
+          <div class="invalid-feedback">Previous experience summary is required.</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="appBudget">Proposed Budget (₹) <span class="required">*</span></label>
+            <input type="number" id="appBudget" class="form-control" min="100" required>
+            <div class="invalid-feedback">Enter a valid proposed budget.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appDays">Expected Days to Complete <span class="required">*</span></label>
+            <input type="number" id="appDays" class="form-control" min="1" max="60" value="5" required>
+            <div class="invalid-feedback">Enter expected duration (days).</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeApplyModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    let currentGig = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const gigId = urlParams.get('id');
+
+      if (!gigId) {
+        alert('No gig specified.');
+        window.location.href = 'browse-gigs.html';
+        return;
+      }
+
+      currentGig = Gigs.getById(gigId);
+      if (!currentGig) {
+        alert('Gig not found.');
+        window.location.href = 'browse-gigs.html';
+        return;
+      }
+
+      renderGigDetails();
+    });
+
+    function renderGigDetails() {
+      const currentUser = Auth.getCurrentUser();
+
+      document.getElementById('gigBreadcrumbTitle').textContent = currentGig.title;
+      document.getElementById('detailTitle').textContent = currentGig.title;
+      document.getElementById('detailCategory').textContent = currentGig.category;
+      document.getElementById('detailStatus').textContent = currentGig.status;
+      document.getElementById('detailStatus').className = `badge ${currentGig.status === 'Open' ? 'badge-success' : 'badge-warning'}`;
+      document.getElementById('detailPostedDate').textContent = new Date(currentGig.postedDate).toLocaleDateString();
+      document.getElementById('detailDeadline').textContent = new Date(currentGig.deadline).toLocaleDateString();
+      document.getElementById('detailApplicantsCount').textContent = currentGig.applicantsCount || 0;
+      document.getElementById('detailDescription').textContent = currentGig.description;
+      document.getElementById('detailBudget').textContent = `₹${currentGig.budget.toLocaleString()}`;
+      document.getElementById('detailProjectType').textContent = `${currentGig.projectType} • ${currentGig.freelancersNeeded} freelancer(s) needed`;
+
+      // Skills
+      const skillsContainer = document.getElementById('detailSkills');
+      skillsContainer.innerHTML = (currentGig.requiredSkills || []).map(s => `<span class="skill-tag">${s}</span>`).join('');
+
+      // Bookmark button state
+      const isBookmarked = Gigs.isBookmarked(currentGig.id);
+      document.getElementById('detailBookmarkBtn').textContent = isBookmarked ? '★ Saved' : '☆ Save';
+
+      // Client info
+      document.getElementById('clientName').textContent = currentGig.clientName;
+      document.getElementById('clientCollege').textContent = currentGig.clientCollege || 'Campus Client';
+      document.getElementById('clientAvatar').textContent = currentGig.clientName.charAt(0);
+      document.getElementById('clientProfileLink').href = `freelancer-profile.html?id=${currentGig.clientId}`;
+
+      // Populate default budget in apply modal
+      document.getElementById('appBudget').value = currentGig.budget;
+
+      // Ownership vs Application State
+      const isOwner = currentUser && currentUser.id === currentGig.clientId;
+      const hasApplied = currentUser && Applications.hasAlreadyApplied(currentGig.id, currentUser.id);
+
+      const applyArea = document.getElementById('applyActionArea');
+      const ownerBox = document.getElementById('ownerActionsBox');
+
+      if (isOwner) {
+        ownerBox.style.display = 'block';
+        applyArea.innerHTML = `
+          <div class="badge badge-accent" style="padding: 0.6rem 1rem; font-size: 0.9rem; width: 100%;">
+            👑 You posted this gig
+          </div>
+        `;
+      } else if (hasApplied) {
+        applyArea.innerHTML = `
+          <div style="background: var(--color-success-bg); color: #065F46; padding: 1rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">
+            ✅ Application Submitted
+          </div>
+          <a href="my-applications.html" class="btn btn-secondary btn-sm" style="width: 100%;">Track My Application</a>
+        `;
+      } else if (currentGig.status === 'Closed') {
+        applyArea.innerHTML = `
+          <div class="badge badge-danger" style="padding: 0.6rem 1rem; font-size: 0.9rem; width: 100%;">
+            🔒 Applications Closed
+          </div>
+        `;
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      if (!currentGig) return;
+      const res = Gigs.toggleBookmark(currentGig.id);
+      showToast(res.bookmarked ? 'Gig saved to bookmarks ⭐' : 'Removed from bookmarks', 'primary');
+      document.getElementById('detailBookmarkBtn').textContent = res.bookmarked ? '★ Saved' : '☆ Save';
+    }
+
+    function openApplyModal() {
+      if (!Auth.requireAuth()) return;
+      document.getElementById('applyModal').classList.add('active');
+    }
+
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.remove('active');
+    }
+
+    document.getElementById('applyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      Validation.clearAllErrors(e.target);
+
+      const intro = document.getElementById('appIntro');
+      const skills = document.getElementById('appSkills');
+      const exp = document.getElementById('appExperience');
+      const budget = document.getElementById('appBudget');
+      const days = document.getElementById('appDays');
+
+      let isValid = true;
+      if (!intro.value.trim()) { Validation.showError(intro, 'Please provide an intro.'); isValid = false; }
+      if (!skills.value.trim()) { Validation.showError(skills, 'Skills are required.'); isValid = false; }
+      if (!exp.value.trim()) { Validation.showError(exp, 'Experience is required.'); isValid = false; }
+      if (!Validation.isPositiveNumber(budget.value)) { Validation.showError(budget, 'Enter a valid positive number.'); isValid = false; }
+      if (!Validation.isPositiveNumber(days.value)) { Validation.showError(days, 'Enter valid days.'); isValid = false; }
+
+      if (!isValid) return;
+
+      const result = Applications.apply({
+        gigId: currentGig.id,
+        intro: intro.value,
+        relevantSkills: skills.value.split(',').map(s => s.trim()),
+        experience: exp.value,
+        proposedBudget: budget.value,
+        expectedDays: days.value
+      });
+
+      if (result.success) {
+        closeApplyModal();
+        showToast('Application submitted successfully! 🚀', 'success');
+        currentGig = Gigs.getById(currentGig.id);
+        renderGigDetails();
+      } else {
+        showToast(result.message, 'error');
+      }
+    });
+
+    function handleCloseGig() {
+      if (confirm('Are you sure you want to close applications for this gig?')) {
+        Gigs.closeApplications(currentGig.id);
+        currentGig = Gigs.getById(currentGig.id);
+        renderGigDetails();
+        showToast('Gig applications closed.', 'primary');
+      }
+    }
+
+    function handleDeleteGig() {
+      if (confirm('Are you sure you want to permanently delete this gig?')) {
+        Gigs.delete(currentGig.id);
+        alert('Gig deleted.');
+        window.location.href = 'browse-gigs.html';
+      }
+    }
+
+    function openMessageDialog() {
+      if (!Auth.requireAuth()) return;
+      window.location.href = `messages.html?partnerId=${currentGig.clientId}`;
+    }
+  </script>
+</body>
+</html>

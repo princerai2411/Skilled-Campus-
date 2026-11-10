@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Student Freelancers – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Page Header -->
+    <div style="margin-bottom: 1.75rem;">
+      <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Discover Student Freelancers</h1>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+        Browse verified student profiles, review portfolios, check availability, and hire peer talent directly.
+      </p>
+    </div>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="filter-bar">
+      <!-- Search Box -->
+      <div class="search-input-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="flSearchInput" placeholder="Search by student name, skill, or college...">
+      </div>
+
+      <!-- Skill Filter -->
+      <div style="flex: 1 1 200px;">
+        <select id="flSkillFilter" class="form-control">
+          <option value="All">All Skill Domains</option>
+          <option value="Web Development">Web Development</option>
+          <option value="App Development">App Development</option>
+          <option value="Graphic Designing">Graphic Designing</option>
+          <option value="Video Editing">Video Editing</option>
+          <option value="Content Writing">Content Writing</option>
+          <option value="Photography">Photography</option>
+          <option value="UI/UX Designing">UI/UX Designing</option>
+          <option value="Digital Marketing">Digital Marketing</option>
+          <option value="Data Entry">Data Entry</option>
+        </select>
+      </div>
+
+      <!-- Availability Filter -->
+      <div style="flex: 1 1 160px;">
+        <select id="flAvailFilter" class="form-control">
+          <option value="All">Any Availability</option>
+          <option value="Available">Available Now</option>
+          <option value="Busy">Busy</option>
+        </select>
+      </div>
+
+      <!-- Sort By -->
+      <div style="flex: 1 1 180px;">
+        <select id="flSortFilter" class="form-control">
+          <option value="rating">Highest Rated</option>
+          <option value="projects">Most Projects Completed</option>
+          <option value="rate_low">Price: Low to High</option>
+          <option value="rate_high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <button id="resetFreelancersBtn" class="btn btn-secondary btn-sm">Reset</button>
+    </div>
+
+    <!-- Results Count -->
+    <div style="margin-bottom: 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted);">
+      <span id="flResultsCount">Showing 8 student freelancers</span>
+    </div>
+
+    <!-- Freelancer Cards Grid -->
+    <div id="freelancersGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+      <!-- Freelancer cards injected here -->
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('flSearchInput');
+      const skillSelect = document.getElementById('flSkillFilter');
+      const availSelect = document.getElementById('flAvailFilter');
+      const sortSelect = document.getElementById('flSortFilter');
+      const resetBtn = document.getElementById('resetFreelancersBtn');
+      const resultsCount = document.getElementById('flResultsCount');
+      const grid = document.getElementById('freelancersGrid');
+
+      function renderFreelancers() {
+        const allUsers = Users.getAll();
+        const filtered = Search.filterFreelancers(allUsers, {
+          query: searchInput.value,
+          skill: skillSelect.value,
+          availability: availSelect.value,
+          sortBy: sortSelect.value
+        });
+
+        resultsCount.textContent = `Showing ${filtered.length} student freelancer${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon">👥</div>
+              <h3 class="empty-state-title">No student freelancers found</h3>
+              <p class="empty-state-desc">Try loosening your search or selecting a different skill domain.</p>
+              <button onclick="document.getElementById('resetFreelancersBtn').click()" class="btn btn-secondary btn-sm">Reset Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(u => {
+          const availClass = (u.availability || 'Available').toLowerCase();
+
+          return `
+            <div class="freelancer-card">
+              <div class="freelancer-header">
+                <div class="freelancer-avatar">
+                  ${u.profilePicture ? `<img src="${u.profilePicture}" alt="${u.fullName}">` : u.fullName.charAt(0)}
+                </div>
+                <div class="freelancer-meta">
+                  <div class="freelancer-name">
+                    ${u.fullName}
+                  </div>
+                  <div class="freelancer-course">${u.role || u.course}</div>
+                  <div class="freelancer-college">🏛️ ${u.college}</div>
+                </div>
+              </div>
+
+              <p class="freelancer-bio">${u.bio || 'Campus student eager to collaborate on projects.'}</p>
+
+              <div class="skill-tags" style="margin-bottom: 1rem;">
+                ${(u.skills || []).slice(0, 4).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+              </div>
+
+              <div class="freelancer-stats-row">
+                <div class="star-rating">
+                  ★ ${u.rating ? u.rating.toFixed(1) : '5.0'} 
+                  <span style="color:var(--color-text-muted); font-weight:normal; font-size:0.75rem;">(${u.reviewsCount || 0} reviews)</span>
+                </div>
+                <span class="status-pill ${availClass}">
+                  <span class="status-indicator ${availClass}"></span> ${u.availability || 'Available'}
+                </span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                <div>
+                  <div style="font-size:0.7rem; color:var(--color-text-muted); text-transform:uppercase; font-weight:600;">Starting Rate</div>
+                  <div class="freelancer-rate">₹${u.hourlyRate || 300}/hr</div>
+                </div>
+                <div style="font-size:0.8rem; color:var(--color-text-muted);">
+                  <strong>${u.completedProjectsCount || 0}</strong> projects done
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-top:auto;">
+                <a href="freelancer-profile.html?id=${u.id}" class="btn btn-secondary btn-sm">View Profile</a>
+                <a href="messages.html?partnerId=${u.id}" class="btn btn-outline-primary btn-sm">Contact 💬</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', renderFreelancers);
+      skillSelect.addEventListener('change', renderFreelancers);
+      availSelect.addEventListener('change', renderFreelancers);
+      sortSelect.addEventListener('change', renderFreelancers);
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        skillSelect.value = 'All';
+        availSelect.value = 'All';
+        sortSelect.value = 'rating';
+        renderFreelancers();
+      });
+
+      renderFreelancers();
+    });
+  </script>
+</body>
+</html>

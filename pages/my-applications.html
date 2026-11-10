@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications & Proposals – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Page Header & Tabs -->
+    <div style="margin-bottom: 1.5rem;">
+      <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Applications Management</h1>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+        Track gig proposals you submitted as a freelancer, or review student proposals sent to your posted gigs.
+      </p>
+    </div>
+
+    <!-- Dual Tab System: My Proposals vs Received Proposals -->
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tabMyProposals" onclick="switchAppTab('my_proposals')">
+        Sent Applications (My Freelancer Proposals)
+      </button>
+      <button class="tab-btn" id="tabReceivedProposals" onclick="switchAppTab('received_proposals')">
+        Received Applications (On My Posted Gigs)
+      </button>
+    </div>
+
+    <!-- Applications Container -->
+    <div id="applicationsList" style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <!-- Populated dynamically -->
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    let currentTab = 'my_proposals';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('gigId')) {
+        currentTab = 'received_proposals';
+      }
+
+      switchAppTab(currentTab);
+    });
+
+    function switchAppTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabMyProposals').className = `tab-btn ${tab === 'my_proposals' ? 'active' : ''}`;
+      document.getElementById('tabReceivedProposals').className = `tab-btn ${tab === 'received_proposals' ? 'active' : ''}`;
+      renderApplications();
+    }
+
+    function renderApplications() {
+      const currentUser = Auth.getCurrentUser();
+      const container = document.getElementById('applicationsList');
+      const allApps = Applications.getAll();
+
+      if (currentTab === 'my_proposals') {
+        const myApps = allApps.filter(a => a.freelancerId === currentUser.id);
+
+        if (myApps.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📝</div>
+              <h3 class="empty-state-title">No applications submitted yet</h3>
+              <p class="empty-state-desc">Explore available campus gigs and apply to kickstart your freelance portfolio.</p>
+              <a href="browse-gigs.html" class="btn btn-primary btn-sm">Explore Campus Gigs</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = myApps.map(a => {
+          let badgeClass = 'badge-neutral';
+          if (a.status === 'Accepted') badgeClass = 'badge-success';
+          if (a.status === 'Pending') badgeClass = 'badge-warning';
+          if (a.status === 'Rejected') badgeClass = 'badge-danger';
+
+          return `
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                <div>
+                  <span class="badge ${badgeClass}" style="margin-bottom: 0.35rem;">${a.status}</span>
+                  <h3 style="font-size: 1.15rem; font-weight: 700;">
+                    <a href="gig-details.html?id=${a.gigId}">${a.gigTitle}</a>
+                  </h3>
+                  <div style="font-size: 0.8rem; color: var(--color-text-muted);">
+                    Applied on ${new Date(a.appliedAt).toLocaleDateString()}
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase;">Proposed Budget</div>
+                  <div style="font-size: 1.25rem; font-weight: 800; color: var(--color-text-main);">₹${a.proposedBudget.toLocaleString()}</div>
+                  <div style="font-size: 0.75rem; color: var(--color-text-light);">Est. ${a.expectedDays} days</div>
+                </div>
+              </div>
+
+              <div style="background: var(--color-bg); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.88rem;">
+                <strong>Your Cover Note:</strong> "${a.intro}"
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="skill-tags">
+                  ${(a.relevantSkills || []).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                </div>
+
+                <div style="display: flex; gap: 0.5rem;">
+                  ${a.status === 'Pending' ? `
+                    <button onclick="handleWithdrawApp('${a.id}')" class="btn btn-secondary btn-sm" style="color: var(--color-danger);">
+                      Withdraw Proposal
+                    </button>
+                  ` : ''}
+                  ${a.status === 'Accepted' ? `
+                    <a href="my-projects.html" class="btn btn-success btn-sm">Open Project Workspace 🚀</a>
+                  ` : ''}
+                  <a href="gig-details.html?id=${a.gigId}" class="btn btn-outline-primary btn-sm">View Gig</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } else {
+        // Received proposals on gigs posted by currentUser
+        const receivedApps = allApps.filter(a => a.clientId === currentUser.id);
+
+        if (receivedApps.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📥</div>
+              <h3 class="empty-state-title">No applicant proposals received yet</h3>
+              <p class="empty-state-desc">When students apply to your posted gigs, their proposals will appear here for your review and acceptance.</p>
+              <a href="post-gig.html" class="btn btn-primary btn-sm">Post a New Gig</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = receivedApps.map(a => {
+          let badgeClass = 'badge-neutral';
+          if (a.status === 'Accepted') badgeClass = 'badge-success';
+          if (a.status === 'Pending') badgeClass = 'badge-warning';
+          if (a.status === 'Rejected') badgeClass = 'badge-danger';
+
+          return `
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                <div>
+                  <span class="badge ${badgeClass}" style="margin-bottom: 0.35rem;">${a.status}</span>
+                  <h3 style="font-size: 1.15rem; font-weight: 700;">${a.gigTitle}</h3>
+                  <div style="font-size: 0.88rem; margin-top: 0.25rem;">
+                    Applicant: <strong>${a.freelancerName}</strong> (${a.freelancerCollege || 'Campus Peer'})
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase;">Proposed Budget</div>
+                  <div style="font-size: 1.25rem; font-weight: 800; color: var(--color-text-main);">₹${a.proposedBudget.toLocaleString()}</div>
+                  <div style="font-size: 0.75rem; color: var(--color-text-light);">Expected in ${a.expectedDays} days</div>
+                </div>
+              </div>
+
+              <div style="background: var(--color-bg); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem; font-size: 0.88rem;">
+                <strong>Pitch Note:</strong> "${a.intro}"
+                ${a.experience ? `<div style="margin-top: 0.35rem; color: var(--color-text-muted); font-size: 0.82rem;"><strong>Past Work:</strong> ${a.experience}</div>` : ''}
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                <div class="skill-tags">
+                  ${(a.relevantSkills || []).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <a href="freelancer-profile.html?id=${a.freelancerId}" class="btn btn-secondary btn-sm">View Profile</a>
+                  <a href="messages.html?partnerId=${a.freelancerId}" class="btn btn-secondary btn-sm">Chat 💬</a>
+
+                  ${a.status === 'Pending' ? `
+                    <button onclick="handleRejectApp('${a.id}')" class="btn btn-secondary btn-sm" style="color: var(--color-danger);">
+                      Decline
+                    </button>
+                    <button onclick="handleAcceptApp('${a.id}')" class="btn btn-primary btn-sm">
+                      Accept & Start Project 🚀
+                    </button>
+                  ` : a.status === 'Accepted' ? `
+                    <a href="my-projects.html" class="btn btn-success btn-sm">Go to Project Space →</a>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleWithdrawApp(id) {
+      if (confirm('Are you sure you want to withdraw this application?')) {
+        const res = Applications.withdraw(id);
+        if (res.success) {
+          showToast('Application withdrawn.', 'primary');
+          renderApplications();
+        } else {
+          showToast(res.message, 'error');
+        }
+      }
+    }
+
+    function handleAcceptApp(id) {
+      if (confirm('Accept this student proposal? This will immediately initialize a new Project workspace.')) {
+        const res = Applications.accept(id);
+        if (res.success) {
+          showToast('Application accepted! New project created 🚀', 'success');
+          renderApplications();
+        } else {
+          showToast(res.message, 'error');
+        }
+      }
+    }
+
+    function handleRejectApp(id) {
+      if (confirm('Decline this proposal?')) {
+        Applications.reject(id);
+        showToast('Application declined.', 'primary');
+        renderApplications();
+      }
+    }
+  </script>
+</body>
+</html>

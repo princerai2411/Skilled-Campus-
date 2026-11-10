@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem; max-width: 800px;">
+    <!-- Page Header & Action Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Notifications 🔔</h1>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          Real-time alerts for gig applications, project milestones, reviews, and messages.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <button onclick="handleMarkAllRead()" class="btn btn-secondary btn-sm">Mark All as Read</button>
+        <button onclick="handleClearAll()" class="btn btn-secondary btn-sm" style="color: var(--color-danger);">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Notifications List -->
+    <div id="notificationsContainer" style="display: flex; flex-direction: column; gap: 0.85rem;">
+      <!-- Populated dynamically -->
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+      renderNotifications();
+    });
+
+    function renderNotifications() {
+      const container = document.getElementById('notificationsContainer');
+      const notifs = Notifications.getAll();
+
+      if (notifs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔔</div>
+            <h3 class="empty-state-title">No notifications right now</h3>
+            <p class="empty-state-desc">You're completely caught up! Updates regarding your gigs and applications will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = notifs.map(n => {
+        let icon = '🔔';
+        if (n.type === 'application_accepted') icon = '🎉';
+        if (n.type === 'new_application') icon = '📩';
+        if (n.type === 'project_completed') icon = '✅';
+        if (n.type === 'new_review') icon = '⭐';
+        if (n.type === 'new_message') icon = '💬';
+        if (n.type === 'revision_requested') icon = '✏️';
+
+        return `
+          <div class="card" style="padding: 1.15rem; display: flex; gap: 1rem; align-items: flex-start; ${!n.read ? 'border-left: 4px solid var(--color-primary); background: #FAF9FF;' : ''}">
+            <div style="font-size: 1.5rem; line-height: 1; flex-shrink: 0;">${icon}</div>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+                <h4 style="font-size: 0.95rem; font-weight: 700;">${n.title}</h4>
+                <span style="font-size: 0.72rem; color: var(--color-text-light);">
+                  ${new Date(n.createdAt).toLocaleDateString()} at ${new Date(n.createdAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}
+                </span>
+              </div>
+              <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 0.65rem; line-height: 1.45;">${n.message}</p>
+              <div style="display: flex; gap: 0.75rem; align-items: center;">
+                <a href="${n.link}" onclick="Notifications.markAsRead('${n.id}')" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+                  Open Update →
+                </a>
+                ${!n.read ? `
+                  <button onclick="handleMarkSingleRead('${n.id}')" style="font-size: 0.75rem; color: var(--color-primary); font-weight: 600;">
+                    Mark as Read
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleMarkSingleRead(id) {
+      Notifications.markAsRead(id);
+      renderNotifications();
+      renderCommonUI();
+    }
+
+    function handleMarkAllRead() {
+      Notifications.markAllAsRead();
+      showToast('All notifications marked as read.', 'success');
+      renderNotifications();
+      renderCommonUI();
+    }
+
+    function handleClearAll() {
+      if (confirm('Clear all notifications?')) {
+        Notifications.clearAll();
+        showToast('Notifications cleared.', 'primary');
+        renderNotifications();
+        renderCommonUI();
+      }
+    }
+  </script>
+</body>
+</html>

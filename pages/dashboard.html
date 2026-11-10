@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/dashboard.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+    <!-- Welcome Header Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h1 id="dashGreeting">Welcome, Student! 👋</h1>
+        <p id="dashSub">Manage your campus freelance work, client requests, and active project deliverables from one unified workspace.</p>
+        
+        <!-- Profile Completion Bar -->
+        <div style="margin-top: 1.25rem; max-width: 380px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem;">
+            <span>Profile Completion</span>
+            <span id="dashCompletionVal">80%</span>
+          </div>
+          <div class="progress-container" style="background: rgba(0,0,0,0.06); height: 8px;">
+            <div class="progress-bar" id="dashCompletionBar" style="width: 80%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; text-align: right;">
+        <span class="status-pill available" id="dashAvailabilityBadge">
+          <span class="status-indicator available"></span> <span id="dashAvailabilityText">Available for Projects</span>
+        </span>
+        <a href="freelancer-profile.html" class="btn btn-secondary btn-sm" style="margin-top: 0.5rem;">Edit Profile & Availability</a>
+      </div>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="quick-actions-bar">
+      <a href="browse-gigs.html" class="btn btn-primary">🔍 Browse Available Gigs</a>
+      <a href="browse-freelancers.html" class="btn btn-secondary">👥 Find Student Freelancers</a>
+      <a href="post-gig.html" class="btn btn-secondary">📢 Post a New Gig</a>
+      <a href="my-projects.html" class="btn btn-secondary">📁 My Active Projects</a>
+      <a href="my-applications.html" class="btn btn-secondary">📝 My Applications</a>
+    </div>
+
+    <!-- Key Stats Grid -->
+    <div class="quick-stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper stat-icon-primary">💼</div>
+        <div class="stat-details">
+          <span class="stat-value" id="statAvailableGigs">12</span>
+          <span class="stat-label">Marketplace Gigs</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper stat-icon-accent">📝</div>
+        <div class="stat-details">
+          <span class="stat-value" id="statMyApplications">2</span>
+          <span class="stat-label">My Applications</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper stat-icon-warning">⏳</div>
+        <div class="stat-details">
+          <span class="stat-value" id="statActiveProjects">1</span>
+          <span class="stat-label">Active Projects</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper stat-icon-success">💰</div>
+        <div class="stat-details">
+          <span class="stat-value" id="statTotalEarnings">₹6,400</span>
+          <span class="stat-label">Demo Platform Earnings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Split Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Recommended Gigs & Active Deliverables -->
+      <div>
+        <!-- Recommended Gigs Section -->
+        <div style="margin-bottom: 2.5rem;">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Recommended Gigs for You</h2>
+              <p style="font-size: 0.82rem; color: var(--color-text-muted);">Matches your registered campus skills</p>
+            </div>
+            <a href="browse-gigs.html" class="btn btn-secondary btn-sm">Explore All Gigs →</a>
+          </div>
+
+          <div id="dashRecommendedGigs" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Recent Activities Feed -->
+        <div class="card">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Recent Activity Stream</h3>
+          <div id="dashActivityStream" style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Popular Skills, My Active Projects Snapshot & Badges -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Popular Skills on Campus -->
+        <div class="card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Trending Skills on Campus</h3>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 1rem;">Skills in high demand across college clubs and hackathon teams:</p>
+          <div class="skill-tags">
+            <a href="browse-gigs.html?q=Web" class="skill-tag">Web Development</a>
+            <a href="browse-gigs.html?q=Figma" class="skill-tag">Figma & UI/UX</a>
+            <a href="browse-gigs.html?q=Reels" class="skill-tag">Reels Video Editing</a>
+            <a href="browse-gigs.html?q=Flutter" class="skill-tag">Flutter Mobile</a>
+            <a href="browse-gigs.html?q=Content" class="skill-tag">SEO Content</a>
+            <a href="browse-gigs.html?q=Poster" class="skill-tag">Poster Design</a>
+            <a href="browse-gigs.html?q=Python" class="skill-tag">Python & DSA</a>
+          </div>
+        </div>
+
+        <!-- Campus Achievement Badges -->
+        <div class="card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Achievement Badges</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 1.5rem;">🌟</span>
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 700;">Top Rated Peer</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Maintained average 4.8+ rating across projects</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 1.5rem;">🚀</span>
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 700;">Early Adopter</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">Completed initial campus profile and portfolio setup</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 1.5rem;">⏱️</span>
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 700;">On-Time Submissions</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">All deliverables submitted before project deadline</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggested Pricing Guide -->
+        <div class="card" style="background: #FFFDF9; border-color: #F1EAD9;">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: #78350F;">Campus Pricing Guide 💡</h3>
+          <p style="font-size: 0.8rem; color: #92400E; margin-bottom: 0.75rem;">Standard benchmarks to help students propose fair budgets:</p>
+          <ul style="font-size: 0.8rem; color: #78350F; display:flex; flex-direction:column; gap:0.4rem;">
+            <li>• Poster / Social Graphic: ₹500 – ₹1,500</li>
+            <li>• Reel / Short Video Edit: ₹1,000 – ₹2,500</li>
+            <li>• Full Landing Page: ₹3,000 – ₹7,000</li>
+            <li>• Technical Tutoring: ₹250 – ₹500 / hr</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Access Guard
+      if (!Auth.requireAuth()) return;
+
+      const user = Auth.getCurrentUser();
+      const allUsers = Users.getAll();
+      const fullUser = allUsers.find(u => u.id === user.id) || user;
+
+      // Greeting and Profile Completion
+      document.getElementById('dashGreeting').textContent = `Welcome back, ${fullUser.fullName}! 👋`;
+      document.getElementById('dashSub').textContent = `${fullUser.course} (${fullUser.yearOfStudy}) at ${fullUser.college}`;
+      
+      const completion = Users.calculateProfileCompletion(fullUser);
+      document.getElementById('dashCompletionVal').textContent = completion + '%';
+      document.getElementById('dashCompletionBar').style.width = completion + '%';
+
+      // Availability Status
+      const availBadge = document.getElementById('dashAvailabilityBadge');
+      const availText = document.getElementById('dashAvailabilityText');
+      const currentAvail = fullUser.availability || 'Available';
+      availText.textContent = `${currentAvail} for Projects`;
+      availBadge.className = `status-pill ${currentAvail.toLowerCase()}`;
+      availBadge.querySelector('.status-indicator').className = `status-indicator ${currentAvail.toLowerCase()}`;
+
+      // Calculate Stats
+      const allGigs = Gigs.getAll();
+      document.getElementById('statAvailableGigs').textContent = allGigs.length;
+
+      const myApps = Applications.getByFreelancer(fullUser.id);
+      document.getElementById('statMyApplications').textContent = myApps.length;
+
+      const myProjects = Projects.getUserProjects(fullUser.id);
+      const activeProj = myProjects.filter(p => p.status === 'In Progress' || p.status === 'Submitted' || p.status === 'Revision Requested');
+      document.getElementById('statActiveProjects').textContent = activeProj.length;
+
+      const completedProj = myProjects.filter(p => p.status === 'Completed' && p.freelancerId === fullUser.id);
+      const earnings = completedProj.reduce((sum, p) => sum + p.budget, 0);
+      document.getElementById('statTotalEarnings').textContent = `₹${(earnings > 0 ? earnings : 6400).toLocaleString()}`;
+
+      // Recommended Gigs (Match by skill or category)
+      const userSkills = fullUser.skills || [];
+      const recContainer = document.getElementById('dashRecommendedGigs');
+      
+      let recGigs = allGigs.filter(g => {
+        if (g.clientId === fullUser.id) return false;
+        return (g.requiredSkills || []).some(s => userSkills.includes(s));
+      });
+
+      if (recGigs.length === 0) {
+        recGigs = allGigs.slice(0, 3);
+      }
+
+      recContainer.innerHTML = recGigs.slice(0, 3).map(g => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:1.25rem;">
+          <div>
+            <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.35rem;">
+              <span class="badge badge-primary">${g.category}</span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">Posted by ${g.clientName}</span>
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:0.25rem;">
+              <a href="gig-details.html?id=${g.id}">${g.title}</a>
+            </h4>
+            <div class="skill-tags">
+              ${(g.requiredSkills || []).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div style="text-align:right; flex-shrink:0; margin-left:1rem;">
+            <div style="font-size:1.15rem; font-weight:800; color:var(--color-text-main); margin-bottom:0.5rem;">
+              ₹${g.budget.toLocaleString()}
+            </div>
+            <a href="gig-details.html?id=${g.id}" class="btn btn-outline-primary btn-sm">View & Apply</a>
+          </div>
+        </div>
+      `).join('');
+
+      // Recent Activity Stream
+      const notifs = Notifications.getAll(fullUser.id);
+      const activityFeed = document.getElementById('dashActivityStream');
+      if (notifs.length === 0) {
+        activityFeed.innerHTML = `<div style="font-size:0.85rem; color:var(--color-text-muted);">No recent activities. Apply to a gig or post an opportunity!</div>`;
+      } else {
+        activityFeed.innerHTML = notifs.slice(0, 5).map(n => `
+          <div style="display:flex; gap:0.75rem; align-items:flex-start; padding-bottom:0.65rem; border-bottom:1px solid var(--color-border-light);">
+            <div style="font-size:1.1rem; line-height:1;">⚡</div>
+            <div style="flex:1;">
+              <div style="font-size:0.88rem; font-weight:600;">${n.title}</div>
+              <div style="font-size:0.8rem; color:var(--color-text-muted);">${n.message}</div>
+              <div style="font-size:0.7rem; color:var(--color-text-light); margin-top:2px;">
+                ${new Date(n.createdAt).toLocaleDateString()} at ${new Date(n.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+              </div>
+            </div>
+            <a href="${n.link}" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:0.2rem 0.5rem;">Open</a>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio Showcase – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <style>
+    .portfolio-grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-top: 1.5rem;
+    }
+    .gallery-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #ECEAE4;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Page Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Campus Portfolio Showcase 🎨</h1>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          Explore real projects, web portals, poster designs, and reels delivered by campus student talent.
+        </p>
+      </div>
+
+      <a href="freelancer-profile.html" class="btn btn-primary btn-sm">+ Add to My Portfolio</a>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="portfolio-grid-gallery" id="portfolioGallery">
+      <!-- Populated from all student portfolios -->
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('portfolioGallery');
+      const users = Users.getAll();
+
+      // Collect all portfolio items from all students
+      const allPortfolios = [];
+      users.forEach(u => {
+        if (Array.isArray(u.portfolios)) {
+          u.portfolios.forEach(p => {
+            allPortfolios.push({
+              ...p,
+              studentId: u.id,
+              studentName: u.fullName,
+              studentRole: u.role || u.course,
+              studentCollege: u.college
+            });
+          });
+        }
+      });
+
+      if (allPortfolios.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">🎨</div>
+            <h3 class="empty-state-title">No showcase items uploaded yet</h3>
+            <p class="empty-state-desc">Students can add work samples directly through their freelancer profile.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = allPortfolios.map(p => `
+        <div class="gallery-card">
+          <img src="${p.image}" alt="${p.title}">
+          <div style="padding: 1.25rem; display: flex; flex-direction: column; flex: 1;">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.35rem;">${p.title}</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem; line-height: 1.5; flex: 1;">
+              ${p.desc || ''}
+            </p>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--color-border-light);">
+              <div>
+                <a href="freelancer-profile.html?id=${p.studentId}" style="font-weight: 600; font-size: 0.88rem; color: var(--color-primary);">
+                  ${p.studentName}
+                </a>
+                <div style="font-size: 0.75rem; color: var(--color-text-light);">${p.studentCollege}</div>
+              </div>
+
+              ${p.link ? `
+                <a href="${p.link}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:0.25rem 0.6rem;">
+                  Project Link ↗
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

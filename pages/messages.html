@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Messages – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/dashboard.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+    <div class="chat-layout">
+      <!-- Left Sidebar: Conversations List -->
+      <div class="chat-sidebar" id="chatSidebar">
+        <div class="chat-sidebar-header">
+          <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Messages 💬</h2>
+          <input type="text" id="chatSearchInput" class="form-control" placeholder="Search conversations..." style="font-size: 0.85rem; padding: 0.45rem 0.75rem;">
+        </div>
+
+        <div class="chat-thread-list" id="chatThreadsContainer">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Right Main Chat Area -->
+      <div class="chat-main-area" id="chatMainArea">
+        <!-- Chat Active Header -->
+        <div class="chat-active-header" id="chatHeaderArea">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="user-avatar" id="activeChatAvatar">C</div>
+            <div>
+              <div id="activeChatPartnerName" style="font-weight: 700; font-size: 1rem;">Select a Student</div>
+              <div id="activeChatPartnerSub" style="font-size: 0.75rem; color: var(--color-text-muted);">Campus Peer</div>
+            </div>
+          </div>
+          <div>
+            <a href="#" id="viewPartnerProfileLink" class="btn btn-secondary btn-sm" style="display: none;">View Profile</a>
+          </div>
+        </div>
+
+        <!-- Chat Messages Feed -->
+        <div class="chat-messages-container" id="chatMessagesFeed">
+          <div class="empty-state" style="margin: auto; border: none; background: transparent;">
+            <div class="empty-state-icon">💬</div>
+            <h3 class="empty-state-title">Select a Conversation</h3>
+            <p class="empty-state-desc">Choose a peer from the left or contact someone from their gig or profile.</p>
+          </div>
+        </div>
+
+        <!-- Input Bar -->
+        <form class="chat-input-bar" id="chatSendForm">
+          <input type="text" id="chatInputText" placeholder="Type a message to your campus peer..." autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm" style="border-radius: var(--radius-full); padding: 0.65rem 1.25rem;">
+            Send 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    let activePartnerId = null;
+    let activeThreadId = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+
+      const currentUser = Auth.getCurrentUser();
+      const urlParams = new URLSearchParams(window.location.search);
+      const partnerParam = urlParams.get('partnerId');
+
+      if (partnerParam && partnerParam !== currentUser.id) {
+        activePartnerId = partnerParam;
+        activeThreadId = Messages.getThreadId(currentUser.id, activePartnerId);
+      }
+
+      renderThreads();
+
+      // If active thread selected, render it
+      if (activePartnerId) {
+        selectConversation(activePartnerId);
+      }
+    });
+
+    function renderThreads() {
+      const currentUser = Auth.getCurrentUser();
+      const threadsContainer = document.getElementById('chatThreadsContainer');
+      const threads = Messages.getConversationThreads(currentUser.id);
+
+      if (threads.length === 0 && !activePartnerId) {
+        threadsContainer.innerHTML = `
+          <div style="padding: 1.5rem; text-align: center; color: var(--color-text-muted); font-size: 0.85rem;">
+            No message threads yet. Click "Contact" on any freelancer profile to start chatting.
+          </div>
+        `;
+        return;
+      }
+
+      // If activePartnerId is set but not in threads list yet, add synthetic thread header
+      if (activePartnerId && !threads.some(t => t.partnerId === activePartnerId)) {
+        const partnerUser = Users.getById(activePartnerId);
+        if (partnerUser) {
+          threads.unshift({
+            threadId: Messages.getThreadId(currentUser.id, activePartnerId),
+            partnerId: partnerUser.id,
+            partnerName: partnerUser.fullName,
+            lastMessage: 'Starting new conversation...',
+            lastMessageTime: new Date().toISOString(),
+            unread: false
+          });
+        }
+      }
+
+      threadsContainer.innerHTML = threads.map(t => {
+        const isActive = t.partnerId === activePartnerId;
+        const pUser = Users.getById(t.partnerId);
+
+        return `
+          <div class="chat-thread-item ${isActive ? 'active' : ''}" onclick="selectConversation('${t.partnerId}')">
+            <div class="user-avatar" style="width: 40px; height: 40px; flex-shrink: 0;">
+              ${pUser && pUser.profilePicture ? `<img src="${pUser.profilePicture}">` : t.partnerName.charAt(0)}
+            </div>
+            <div class="chat-thread-info">
+              <div class="chat-thread-header">
+                <span class="chat-thread-name">${t.partnerName}</span>
+                <span class="chat-thread-time">${new Date(t.lastMessageTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+              </div>
+              <div class="chat-thread-snippet">${t.lastMessage}</div>
+            </div>
+            ${t.unread ? `<span style="width:8px; height:8px; border-radius:50%; background:var(--color-primary);"></span>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectConversation(partnerId) {
+      activePartnerId = partnerId;
+      const currentUser = Auth.getCurrentUser();
+      activeThreadId = Messages.getThreadId(currentUser.id, partnerId);
+
+      const partnerUser = Users.getById(partnerId);
+      const headerName = document.getElementById('activeChatPartnerName');
+      const headerSub = document.getElementById('activeChatPartnerSub');
+      const avatar = document.getElementById('activeChatAvatar');
+      const profileLink = document.getElementById('viewPartnerProfileLink');
+
+      if (partnerUser) {
+        headerName.textContent = partnerUser.fullName;
+        headerSub.textContent = `${partnerUser.role || 'Student'} • ${partnerUser.college}`;
+        profileLink.style.display = 'inline-flex';
+        profileLink.href = `freelancer-profile.html?id=${partnerUser.id}`;
+        if (partnerUser.profilePicture) {
+          avatar.innerHTML = `<img src="${partnerUser.profilePicture}">`;
+        } else {
+          avatar.textContent = partnerUser.fullName.charAt(0);
+        }
+      } else {
+        headerName.textContent = 'Campus Student';
+      }
+
+      Messages.markThreadAsRead(activeThreadId, currentUser.id);
+      renderFeed();
+      renderThreads();
+    }
+
+    function renderFeed() {
+      if (!activeThreadId) return;
+
+      const feed = document.getElementById('chatMessagesFeed');
+      const currentUser = Auth.getCurrentUser();
+      const messages = Messages.getThreadMessages(activeThreadId);
+
+      if (messages.length === 0) {
+        feed.innerHTML = `
+          <div style="text-align:center; margin:auto; color:var(--color-text-muted); font-size:0.9rem;">
+            👋 Start the conversation! Ask about project timelines, deliverables, or questions.
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = messages.map(m => {
+        const isSent = m.senderId === currentUser.id;
+        return `
+          <div class="message-bubble-wrapper ${isSent ? 'sent' : 'received'}">
+            <div class="message-bubble">
+              <div>${m.text}</div>
+              <div class="message-timestamp">
+                ${new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Auto scroll to bottom
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    document.getElementById('chatSendForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!activePartnerId) {
+        showToast('Please select a conversation first.', 'warning');
+        return;
+      }
+
+      const input = document.getElementById('chatInputText');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const currentUser = Auth.getCurrentUser();
+      Messages.sendMessage({
+        senderId: currentUser.id,
+        receiverId: activePartnerId,
+        text
+      });
+
+      input.value = '';
+      renderFeed();
+      renderThreads();
+
+      // Demo auto-reply simulation for testing
+      setTimeout(() => {
+        const sampleReplies = [
+          "Got it! That sounds great.",
+          "Awesome, I'll take a look at the project notes right now.",
+          "Perfect! Working on the updates today.",
+          "Thanks for confirming, will deliver before the deadline!"
+        ];
+        const randomReply = sampleReplies[Math.floor(Math.random() * sampleReplies.length)];
+        
+        Messages.sendMessage({
+          senderId: activePartnerId,
+          receiverId: currentUser.id,
+          text: randomReply
+        });
+
+        renderFeed();
+        renderThreads();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

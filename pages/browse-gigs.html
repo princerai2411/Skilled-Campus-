@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Campus Gigs – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Page Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Explore Campus Gigs</h1>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          Discover authentic freelance and project opportunities from student clubs, teams, and peers.
+        </p>
+      </div>
+      <a href="post-gig.html" class="btn btn-primary">+ Post a New Gig</a>
+    </div>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="filter-bar">
+      <!-- Search Box -->
+      <div class="search-input-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="gigSearchInput" placeholder="Search by title, skills or club...">
+      </div>
+
+      <!-- Category Filter -->
+      <div style="flex: 1 1 200px;">
+        <select id="gigCategoryFilter" class="form-control">
+          <option value="All">All Categories (10)</option>
+          <option value="Web Development">Web Development</option>
+          <option value="App Development">App Development</option>
+          <option value="Graphic Designing">Graphic Designing</option>
+          <option value="Video Editing">Video Editing</option>
+          <option value="Content Writing">Content Writing</option>
+          <option value="Photography">Photography</option>
+          <option value="UI/UX Designing">UI/UX Designing</option>
+          <option value="Digital Marketing">Digital Marketing</option>
+          <option value="Data Entry">Data Entry</option>
+          <option value="Academic and Technical Assistance">Academic and Technical Assistance</option>
+        </select>
+      </div>
+
+      <!-- Budget Filter -->
+      <div style="flex: 1 1 150px;">
+        <select id="gigBudgetFilter" class="form-control">
+          <option value="">Any Budget</option>
+          <option value="2000">Up to ₹2,000</option>
+          <option value="3500">Up to ₹3,500</option>
+          <option value="5000">Up to ₹5,000</option>
+        </select>
+      </div>
+
+      <!-- Sort By -->
+      <div style="flex: 1 1 160px;">
+        <select id="gigSortFilter" class="form-control">
+          <option value="latest">Sort: Latest First</option>
+          <option value="budget_high">Budget: High to Low</option>
+          <option value="budget_low">Budget: Low to High</option>
+          <option value="deadline">Upcoming Deadline</option>
+        </select>
+      </div>
+
+      <button id="resetGigsBtn" class="btn btn-secondary btn-sm" title="Clear all filters">Reset</button>
+    </div>
+
+    <!-- Active Filters & Result Count -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+      <span id="gigResultsCount" style="font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted);">
+        Showing 12 campus gigs
+      </span>
+      <label style="font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+        <input type="checkbox" id="onlyBookmarkedCheck"> Show Bookmarked Gigs Only ⭐
+      </label>
+    </div>
+
+    <!-- Gigs Cards Grid -->
+    <div id="gigsListContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;">
+      <!-- Gig cards populated dynamically -->
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('gigSearchInput');
+      const catSelect = document.getElementById('gigCategoryFilter');
+      const budgetSelect = document.getElementById('gigBudgetFilter');
+      const sortSelect = document.getElementById('gigSortFilter');
+      const resetBtn = document.getElementById('resetGigsBtn');
+      const bookmarkedCheck = document.getElementById('onlyBookmarkedCheck');
+      const resultsCount = document.getElementById('gigResultsCount');
+      const container = document.getElementById('gigsListContainer');
+
+      // Check URL query parameters (e.g. ?category=Web+Development or ?q=search)
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('category')) {
+        catSelect.value = urlParams.get('category');
+      }
+      if (urlParams.get('q')) {
+        searchInput.value = urlParams.get('q');
+      }
+
+      function renderGigs() {
+        let allGigs = Gigs.getAll();
+
+        if (bookmarkedCheck.checked) {
+          const bookmarks = Gigs.getBookmarks();
+          allGigs = allGigs.filter(g => bookmarks.includes(g.id));
+        }
+
+        const filtered = Search.filterGigs(allGigs, {
+          query: searchInput.value,
+          category: catSelect.value,
+          maxBudget: budgetSelect.value,
+          sortBy: sortSelect.value
+        });
+
+        resultsCount.textContent = `Showing ${filtered.length} campus gig${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon">🔍</div>
+              <h3 class="empty-state-title">No matching gigs found</h3>
+              <p class="empty-state-desc">Try clearing filters or search terms to see other opportunities.</p>
+              <button onclick="document.getElementById('resetGigsBtn').click()" class="btn btn-secondary btn-sm">Clear All Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        const bookmarks = Gigs.getBookmarks();
+        const currentUser = Auth.getCurrentUser();
+
+        container.innerHTML = filtered.map(g => {
+          const isSaved = bookmarks.includes(g.id);
+          const isOwner = currentUser && currentUser.id === g.clientId;
+          const isApplied = currentUser && Applications.hasAlreadyApplied(g.id, currentUser.id);
+
+          return `
+            <div class="gig-card">
+              <div class="gig-top-meta">
+                <span class="badge badge-primary">${g.category}</span>
+                <button onclick="handleToggleBookmark(event, '${g.id}')" title="${isSaved ? 'Remove Bookmark' : 'Save Gig'}" style="font-size: 1.15rem; color: ${isSaved ? '#F59E0B' : '#9CA3AF'};">
+                  ${isSaved ? '★' : '☆'}
+                </button>
+              </div>
+
+              <h3 class="gig-title">
+                <a href="gig-details.html?id=${g.id}">${g.title}</a>
+              </h3>
+
+              <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.65rem;">
+                Posted by <strong>${g.clientName}</strong> • ${g.clientCollege || 'Campus'}
+              </div>
+
+              <p class="gig-desc">${g.description}</p>
+
+              <div class="skill-tags" style="margin-bottom: 1.25rem;">
+                ${(g.requiredSkills || []).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+              </div>
+
+              <div class="gig-footer">
+                <div class="gig-budget-box">
+                  <span class="gig-budget-label">Budget</span>
+                  <span class="gig-budget-val">₹${g.budget.toLocaleString()}</span>
+                  <span style="font-size:0.7rem; color:var(--color-text-light);">Deadline: ${new Date(g.deadline).toLocaleDateString()}</span>
+                </div>
+
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                  ${isOwner ? `
+                    <span class="badge badge-accent">Your Gig</span>
+                  ` : isApplied ? `
+                    <span class="badge badge-success">Applied</span>
+                  ` : ''}
+                  <a href="gig-details.html?id=${g.id}" class="btn btn-outline-primary btn-sm">View Details</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.handleToggleBookmark = function(e, gigId) {
+        e.stopPropagation();
+        const result = Gigs.toggleBookmark(gigId);
+        showToast(result.bookmarked ? 'Gig saved to bookmarks ⭐' : 'Gig removed from bookmarks', 'primary');
+        renderGigs();
+      };
+
+      // Event listeners
+      searchInput.addEventListener('input', renderGigs);
+      catSelect.addEventListener('change', renderGigs);
+      budgetSelect.addEventListener('change', renderGigs);
+      sortSelect.addEventListener('change', renderGigs);
+      bookmarkedCheck.addEventListener('change', renderGigs);
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        catSelect.value = 'All';
+        budgetSelect.value = '';
+        sortSelect.value = 'latest';
+        bookmarkedCheck.checked = false;
+        renderGigs();
+      });
+
+      renderGigs();
+    });
+  </script>
+</body>
+</html>

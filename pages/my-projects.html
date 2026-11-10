@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects & Milestone Tracker – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/dashboard.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Page Header & Filter Tabs -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Project Workspace & Tracking</h1>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          Track milestone progress, submit completed work files, request revisions, and verify final deliverables.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="projectFilterStatus" class="form-control" style="width: auto;">
+          <option value="All">All Project Statuses</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Submitted">Submitted (Needs Review)</option>
+          <option value="Revision Requested">Revision Requested</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Project List -->
+    <div id="projectsListContainer" style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <!-- Populated dynamically -->
+    </div>
+  </main>
+
+  <!-- Submit Work Modal (For Freelancers) -->
+  <div class="modal-overlay" id="submitWorkModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Completed Deliverables</h3>
+        <button class="modal-close-btn" onclick="closeSubmitModal()">&times;</button>
+      </div>
+
+      <form id="submitWorkForm" novalidate>
+        <input type="hidden" id="submitProjectId">
+        
+        <div class="form-group">
+          <label class="form-label" for="submitLink">Deliverable Drive / GitHub / Figma / Video Link <span class="required">*</span></label>
+          <input type="url" id="submitLink" class="form-control" placeholder="https://drive.google.com/... or Figma link" required>
+          <div class="invalid-feedback">A deliverable link is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="submitNotes">Handoff Notes & Instructions</label>
+          <textarea id="submitNotes" class="form-control" rows="3" placeholder="Explain the delivered files, fonts used, or instructions for the client..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeSubmitModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit for Client Verification 📦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Request Revision Modal (For Clients) -->
+  <div class="modal-overlay" id="revisionModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Request Project Revision</h3>
+        <button class="modal-close-btn" onclick="closeRevisionModal()">&times;</button>
+      </div>
+
+      <form id="revisionForm" novalidate>
+        <input type="hidden" id="revisionProjectId">
+        
+        <div class="form-group">
+          <label class="form-label" for="revisionText">Revision Details & Needed Changes <span class="required">*</span></label>
+          <textarea id="revisionText" class="form-control" rows="4" placeholder="Detail specific modifications, color adjustments, or missing sections..." required></textarea>
+          <div class="invalid-feedback">Please specify the revision instructions.</div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeRevisionModal()">Cancel</button>
+          <button type="submit" class="btn btn-warning">Send Revision Request ✏️</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Modal (Post Completion) -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Rate & Review Student Freelancer</h3>
+        <button class="modal-close-btn" onclick="closeReviewModal()">&times;</button>
+      </div>
+
+      <form id="reviewForm" novalidate>
+        <input type="hidden" id="revProjectId">
+        <input type="hidden" id="revFreelancerId">
+
+        <div class="form-group">
+          <label class="form-label">Star Rating (1 - 5 Stars) <span class="required">*</span></label>
+          <select id="revStars" class="form-control" required>
+            <option value="5">⭐⭐⭐⭐⭐ 5 Stars (Exceptional)</option>
+            <option value="4">⭐⭐⭐⭐ 4 Stars (Good Work)</option>
+            <option value="3">⭐⭐⭐ 3 Stars (Satisfactory)</option>
+            <option value="2">⭐⭐ 2 Stars (Needs Improvement)</option>
+            <option value="1">⭐ 1 Star (Unsatisfactory)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="revFeedback">Written Review & Testimonial <span class="required">*</span></label>
+          <textarea id="revFeedback" class="form-control" rows="3" placeholder="Share your experience working with this student..." required></textarea>
+          <div class="invalid-feedback">Review text is required.</div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Review ⭐</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+
+      document.getElementById('projectFilterStatus').addEventListener('change', renderProjects);
+      renderProjects();
+    });
+
+    function renderProjects() {
+      const currentUser = Auth.getCurrentUser();
+      const statusFilter = document.getElementById('projectFilterStatus').value;
+      const container = document.getElementById('projectsListContainer');
+
+      let projects = Projects.getUserProjects(currentUser.id);
+
+      if (statusFilter !== 'All') {
+        projects = projects.filter(p => p.status === statusFilter);
+      }
+
+      if (projects.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📁</div>
+            <h3 class="empty-state-title">No matching projects found</h3>
+            <p class="empty-state-desc">Your active and completed freelance projects will be organized here.</p>
+            <a href="browse-gigs.html" class="btn btn-primary btn-sm">Find Gigs</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = projects.map(p => {
+        const isClient = p.clientId === currentUser.id;
+        const isFreelancer = p.freelancerId === currentUser.id;
+        const partnerName = isClient ? p.freelancerName : p.clientName;
+        const partnerId = isClient ? p.freelancerId : p.clientId;
+        const isOverdue = Projects.isOverdue(p.deadline) && p.status !== 'Completed';
+
+        let badgeClass = 'badge-neutral';
+        if (p.status === 'In Progress') badgeClass = 'badge-info';
+        if (p.status === 'Submitted') badgeClass = 'badge-warning';
+        if (p.status === 'Revision Requested') badgeClass = 'badge-danger';
+        if (p.status === 'Completed') badgeClass = 'badge-success';
+
+        return `
+          <div class="project-card">
+            <div class="project-card-header">
+              <div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem;">
+                  <span class="badge ${badgeClass}">${p.status}</span>
+                  <span class="project-role-tag">${isClient ? '👑 Client Mode' : '💼 Freelancer Mode'}</span>
+                  ${isOverdue ? `<span class="badge badge-danger">⚠️ Overdue Deadline</span>` : ''}
+                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">${p.title}</h3>
+                <div style="font-size: 0.85rem; color: var(--color-text-muted);">
+                  ${isClient ? 'Freelancer' : 'Client'}: <strong>${partnerName}</strong> • Started: ${new Date(p.createdAt).toLocaleDateString()}
+                </div>
+              </div>
+
+              <div style="text-align: right;">
+                <div style="font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase;">Agreed Budget</div>
+                <div style="font-size: 1.35rem; font-weight: 800; color: var(--color-text-main);">₹${p.budget.toLocaleString()}</div>
+                <div style="font-size: 0.75rem; color: ${isOverdue ? 'var(--color-danger)' : 'var(--color-text-muted)'}; font-weight: 600;">
+                  Deadline: ${new Date(p.deadline).toLocaleDateString()}
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone Progress Slider / Display -->
+            <div style="margin: 1.25rem 0;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">
+                <span>Milestone Progress</span>
+                <span>${p.progress}%</span>
+              </div>
+              <div class="progress-container" style="height: 10px;">
+                <div class="progress-bar" style="width: ${p.progress}%;"></div>
+              </div>
+            </div>
+
+            <!-- Notes & Status Box -->
+            <div style="background: var(--color-bg); padding: 0.85rem 1rem; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 1.25rem;">
+              <strong>Latest Update:</strong> ${p.notes || 'Project initialized.'}
+              ${p.revisionNotes ? `<div style="margin-top:0.4rem; color:var(--color-danger);"><strong>Revision Note:</strong> "${p.revisionNotes}"</div>` : ''}
+              ${p.submissionLink ? `<div style="margin-top:0.4rem;"><strong>Delivered Work:</strong> <a href="${p.submissionLink}" target="_blank" rel="noopener" style="color:var(--color-primary); font-weight:600; text-decoration:underline;">Open Submitted Files ↗</a></div>` : ''}
+            </div>
+
+            <!-- Actions Row -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--color-border-light);">
+              <a href="messages.html?partnerId=${partnerId}" class="btn btn-secondary btn-sm">
+                💬 Chat with ${isClient ? 'Freelancer' : 'Client'}
+              </a>
+
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                ${isFreelancer && p.status !== 'Completed' ? `
+                  <button onclick="handleUpdateProgressPrompt('${p.id}', ${p.progress})" class="btn btn-secondary btn-sm">
+                    Update Progress %
+                  </button>
+                  <button onclick="openSubmitModal('${p.id}')" class="btn btn-primary btn-sm">
+                    Submit Deliverable 📦
+                  </button>
+                ` : ''}
+
+                ${isClient && (p.status === 'Submitted' || p.status === 'In Progress') ? `
+                  <button onclick="openRevisionModal('${p.id}')" class="btn btn-secondary btn-sm">
+                    Request Revision ✏️
+                  </button>
+                  <button onclick="handleConfirmCompletion('${p.id}')" class="btn btn-success btn-sm">
+                    Confirm Completion & Approve ✅
+                  </button>
+                ` : ''}
+
+                ${isClient && p.status === 'Completed' && !p.hasReview ? `
+                  <button onclick="openReviewModal('${p.id}', '${p.freelancerId}')" class="btn btn-accent btn-sm">
+                    ⭐ Rate & Review Freelancer
+                  </button>
+                ` : ''}
+
+                ${p.status === 'Completed' && p.hasReview ? `
+                  <span class="badge badge-success" style="padding: 0.4rem 0.75rem;">Verified & Reviewed ⭐</span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Freelancer Milestone Progress Quick Update
+    function handleUpdateProgressPrompt(projId, currentVal) {
+      const newVal = prompt(`Update milestone percentage (Current: ${currentVal}%):`, currentVal);
+      if (newVal !== null && !isNaN(parseInt(newVal, 10))) {
+        const note = prompt('Optional quick update note for client:', 'Working on requested features.');
+        Projects.updateProgress(projId, parseInt(newVal, 10), note || '');
+        showToast('Milestone updated!', 'success');
+        renderProjects();
+      }
+    }
+
+    // Submit Work Modal
+    function openSubmitModal(projId) {
+      document.getElementById('submitProjectId').value = projId;
+      document.getElementById('submitWorkModal').classList.add('active');
+    }
+    function closeSubmitModal() {
+      document.getElementById('submitWorkModal').classList.remove('active');
+    }
+
+    document.getElementById('submitWorkForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const projId = document.getElementById('submitProjectId').value;
+      const link = document.getElementById('submitLink').value.trim();
+      const notes = document.getElementById('submitNotes').value.trim();
+
+      if (!link) {
+        alert('Please provide a valid deliverable link.');
+        return;
+      }
+
+      Projects.submitWork(projId, link, notes);
+      closeSubmitModal();
+      showToast('Deliverable submitted to client! 📦', 'success');
+      renderProjects();
+    });
+
+    // Revision Request Modal
+    function openRevisionModal(projId) {
+      document.getElementById('revisionProjectId').value = projId;
+      document.getElementById('revisionModal').classList.add('active');
+    }
+    function closeRevisionModal() {
+      document.getElementById('revisionModal').classList.remove('active');
+    }
+
+    document.getElementById('revisionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const projId = document.getElementById('revisionProjectId').value;
+      const text = document.getElementById('revisionText').value.trim();
+
+      if (!text) {
+        alert('Please explain the modifications needed.');
+        return;
+      }
+
+      Projects.requestRevision(projId, text);
+      closeRevisionModal();
+      showToast('Revision request sent to student freelancer ✏️', 'primary');
+      renderProjects();
+    });
+
+    // Confirm Completion
+    function handleConfirmCompletion(projId) {
+      if (confirm('Confirm that all deliverables have been verified and approve project completion?')) {
+        Projects.confirmCompletion(projId);
+        showToast('Project marked as Completed! 🎉', 'success');
+        renderProjects();
+      }
+    }
+
+    // Review Modal
+    function openReviewModal(projId, freelancerId) {
+      document.getElementById('revProjectId').value = projId;
+      document.getElementById('revFreelancerId').value = freelancerId;
+      document.getElementById('reviewModal').classList.add('active');
+    }
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.remove('active');
+    }
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const projId = document.getElementById('revProjectId').value;
+      const freelancerId = document.getElementById('revFreelancerId').value;
+      const rating = document.getElementById('revStars').value;
+      const feedback = document.getElementById('revFeedback').value.trim();
+
+      if (!feedback) {
+        alert('Please share written feedback for the freelancer.');
+        return;
+      }
+
+      const res = Reviews.submitReview({
+        projectId: projId,
+        freelancerId,
+        rating,
+        feedback
+      });
+
+      if (res.success) {
+        closeReviewModal();
+        showToast('Review submitted and added to student profile! ⭐', 'success');
+        renderProjects();
+      } else {
+        showToast(res.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

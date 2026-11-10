@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/auth.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container auth-wrapper">
+    <div class="auth-card auth-card-wide">
+      <div class="auth-header">
+        <div class="brand-icon">S</div>
+        <h1 class="auth-title">Create Student Profile</h1>
+        <p class="auth-subtitle">Join the peer freelancing network of your campus</p>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="auth-form-grid">
+          <div class="form-group">
+            <label class="form-label" for="regFullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="regFullName" class="form-control" placeholder="e.g. Tanmay Bhat" required>
+            <div class="invalid-feedback">Full name is required.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Student Email Address <span class="required">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="e.g. tanmay@campus.edu" required>
+            <div class="invalid-feedback">A valid campus email is required.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regCollege">College / University Name <span class="required">*</span></label>
+            <input type="text" id="regCollege" class="form-control" placeholder="e.g. Apex Institute of Technology" required>
+            <div class="invalid-feedback">College name is required.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regStudentId">Student Roll No / ID</label>
+            <input type="text" id="regStudentId" class="form-control" placeholder="e.g. 2024-CS-109">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regCourse">Course / Major <span class="required">*</span></label>
+            <input type="text" id="regCourse" class="form-control" placeholder="e.g. B.Tech Computer Science" required>
+            <div class="invalid-feedback">Course/Major is required.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regYear">Year of Study <span class="required">*</span></label>
+            <select id="regYear" class="form-control" required>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year" selected>2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="Postgraduate">Postgraduate / Masters</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password (min 6 chars) <span class="required">*</span></label>
+            <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+            <input type="password" id="regConfirmPassword" class="form-control" placeholder="••••••••" required>
+            <div class="invalid-feedback">Passwords do not match.</div>
+          </div>
+
+          <div class="form-group auth-full-col">
+            <label class="form-label" for="regSkills">Key Skills (comma-separated) <span class="required">*</span></label>
+            <input type="text" id="regSkills" class="form-control" placeholder="e.g. Web Development, React, UI/UX Designing, Figma" required>
+            <div class="form-text-muted">You can add, edit or remove skills anytime from your profile settings.</div>
+            <div class="invalid-feedback">Please enter at least one skill.</div>
+          </div>
+
+          <div class="form-group auth-full-col">
+            <label class="form-label" for="regPic">Profile Picture (Optional image URL or select sample)</label>
+            <input type="text" id="regPic" class="form-control" placeholder="https://images.unsplash.com/... or leave blank for auto-avatar">
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0;">
+          <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; cursor: pointer;">
+            <input type="checkbox" id="regAgree" checked required>
+            <span>I agree to follow the campus freelancing honor code and deliver student projects responsibly.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create My Account & Go to Dashboard</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have a student account? <a href="login.html">Log In</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      Validation.clearAllErrors(e.target);
+
+      const fullName = document.getElementById('regFullName');
+      const email = document.getElementById('regEmail');
+      const college = document.getElementById('regCollege');
+      const studentId = document.getElementById('regStudentId');
+      const course = document.getElementById('regCourse');
+      const yearOfStudy = document.getElementById('regYear');
+      const password = document.getElementById('regPassword');
+      const confirmPassword = document.getElementById('regConfirmPassword');
+      const skills = document.getElementById('regSkills');
+      const pic = document.getElementById('regPic');
+
+      let isValid = true;
+
+      if (!fullName.value.trim()) {
+        Validation.showError(fullName, 'Please enter your full name.');
+        isValid = false;
+      }
+      if (!Validation.isValidEmail(email.value)) {
+        Validation.showError(email, 'Please enter a valid student email.');
+        isValid = false;
+      }
+      if (!college.value.trim()) {
+        Validation.showError(college, 'Please enter your college or university.');
+        isValid = false;
+      }
+      if (!course.value.trim()) {
+        Validation.showError(course, 'Please enter your course.');
+        isValid = false;
+      }
+      if (!Validation.isValidPassword(password.value)) {
+        Validation.showError(password, 'Password must be at least 6 characters.');
+        isValid = false;
+      }
+      if (password.value !== confirmPassword.value) {
+        Validation.showError(confirmPassword, 'Passwords do not match.');
+        isValid = false;
+      }
+      if (!skills.value.trim()) {
+        Validation.showError(skills, 'Please add at least one initial skill.');
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      const result = Auth.register({
+        fullName: fullName.value,
+        email: email.value,
+        college: college.value,
+        studentId: studentId.value,
+        course: course.value,
+        yearOfStudy: yearOfStudy.value,
+        password: password.value,
+        skills: skills.value.split(',').map(s => s.trim()).filter(Boolean),
+        profilePicture: pic.value.trim() || null
+      });
+
+      if (result.success) {
+        showToast('Registration complete! Welcome to Skilledcampus 🎉', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 600);
+      } else {
+        Validation.showError(email, result.message);
+        showToast(result.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

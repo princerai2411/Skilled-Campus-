@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skilledcampus – Campus Freelancing Platform</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/components.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+  <style>
+    /* Hero section styles */
+    .hero-section {
+      padding: 5rem 0 4rem;
+      background: radial-gradient(circle at 80% 20%, #F5F3FF 0%, #FAF8F4 70%);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: 3rem;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--color-text-main);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+    .hero-title span {
+      color: var(--color-primary);
+    }
+    .hero-subtext {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stats-row {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .hero-stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+    }
+    .hero-stat-desc {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+    .hero-card-preview {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .floating-card-accent {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      background: var(--color-accent);
+      color: #5B2B15;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .category-pill-item {
+      padding: 0.6rem 1.1rem;
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .category-pill-item:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+    .problem-solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Navigation Container -->
+  <header id="mainNavbar"></header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          🎓 Official Campus Freelancing Hub
+        </div>
+        <h1 class="hero-title">
+          Find skills. Share talent. <span>Build together.</span>
+        </h1>
+        <p class="hero-subtext">
+          The curated peer-to-peer marketplace connecting student developers, designers, video editors, and writers with campus clubs, hackathon teams, and student startups.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/browse-gigs.html" class="btn btn-primary btn-lg">Explore Available Gigs 🚀</a>
+          <a href="pages/browse-freelancers.html" class="btn btn-secondary btn-lg">Find Student Talent 🔍</a>
+        </div>
+        <div class="hero-stats-row">
+          <div>
+            <div class="hero-stat-num" id="heroStatGigs">12+</div>
+            <div class="hero-stat-desc">Open Campus Gigs</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" id="heroStatStudents">8+</div>
+            <div class="hero-stat-desc">Verified Students</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-desc">Student-to-Student</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Interactive Preview -->
+      <div>
+        <div class="hero-card-preview">
+          <div class="floating-card-accent">⚡ Active Gig Opportunity</div>
+          <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
+            <div class="badge badge-primary">Web Development</div>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);">Posted 2 days ago</span>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem;">
+            Modern Landing Page for Campus Entrepreneurship Cell
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+            Looking for a skilled frontend student to build our annual E-Summit portal with registration timetable and speaker grid.
+          </p>
+          <div class="skill-tags" style="margin-bottom: 1.5rem;">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Responsive UI</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--color-border-light);">
+            <div>
+              <div style="font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase;">Campus Budget</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--color-text-main);">₹4,500</div>
+            </div>
+            <a href="pages/gig-details.html?id=gig_101" class="btn btn-primary btn-sm">View Gig & Apply</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Skills Categories Section -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 2.5rem;">
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;">Popular Campus Categories</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          From fest branding to hackathon prototypes and content writing, discover peer students across 10 distinct skill domains.
+        </p>
+      </div>
+
+      <div class="category-pills" id="homeCategories">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Skilledcampus (Solving Student Pain Points) -->
+  <section style="padding: 4rem 0; background: white; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 2rem;">
+        <div class="badge badge-accent" style="margin-bottom: 0.5rem;">Built For Students, By Students</div>
+        <h2 style="font-size: 1.9rem; font-weight: 800; margin-bottom: 0.5rem;">Solving Real Campus Freelancing Problems</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+          No more relying solely on WhatsApp group forwards or personal friends to find project gigs.
+        </p>
+      </div>
+
+      <div class="problem-solution-grid">
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🎯</div>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem;">Genuine Opportunities</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+            Discover vetted projects from college clubs, faculty research projects, and campus startup founders.
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🎨</div>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem;">Rich Portfolio Showcase</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+            Showcase real event posters, web apps, and video edits with direct links and screenshots.
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🤝</div>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem;">Clear Milestones & Reviews</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+            Track submission deadlines, request revisions smoothly, and build authentic campus review badges.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Fresh Gigs Section -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" style="font-size: 1.7rem;">Featured Campus Gigs</h2>
+          <p style="color: var(--color-text-muted); font-size: 0.88rem;">Fresh opportunities posted by campus clubs and peers</p>
+        </div>
+        <a href="pages/browse-gigs.html" class="btn btn-outline-primary btn-sm">View All Gigs →</a>
+      </div>
+
+      <div id="featuredGigsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        <!-- Dynamic Gig Cards inserted here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Banner -->
+  <section style="padding: 4rem 0; background: linear-gradient(135deg, #FAF8F4, #F0EDFE); border-top: 1px solid var(--color-border);">
+    <div class="container" style="text-align: center; max-width: 600px;">
+      <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">Ready to launch your campus career?</h2>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 1.75rem;">
+        Join over 100+ active students already building portfolios, earning pocket money, and collaborating.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 1rem;">
+        <a href="pages/register.html" class="btn btn-primary btn-lg">Create Student Account</a>
+        <a href="pages/post-gig.html" class="btn btn-secondary btn-lg">Post a Requirement</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Container -->
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="JS/storage.js"></script>
+  <script src="JS/validation.js"></script>
+  <script src="JS/database.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/notifications.js"></script>
+  <script src="JS/users.js"></script>
+  <script src="JS/gigs.js"></script>
+  <script src="JS/applications.js"></script>
+  <script src="JS/projects.js"></script>
+  <script src="JS/reviews.js"></script>
+  <script src="JS/messages.js"></script>
+  <script src="JS/search.js"></script>
+  <script src="JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Update stats
+      const gigs = Gigs.getAll();
+      const users = Users.getAll();
+      document.getElementById('heroStatGigs').textContent = gigs.length + '+';
+      document.getElementById('heroStatStudents').textContent = users.length + '+';
+
+      // 2. Render category pills
+      const catContainer = document.getElementById('homeCategories');
+      if (catContainer) {
+        catContainer.innerHTML = Gigs.CATEGORIES.map(cat => `
+          <a href="pages/browse-gigs.html?category=${encodeURIComponent(cat)}" class="category-pill-item">
+            <span>🔹</span> ${cat}
+          </a>
+        `).join('');
+      }
+
+      // 3. Render 3 Featured Gigs
+      const gigsGrid = document.getElementById('featuredGigsGrid');
+      if (gigsGrid) {
+        const sample = gigs.slice(0, 3);
+        gigsGrid.innerHTML = sample.map(g => `
+          <div class="gig-card">
+            <div class="gig-top-meta">
+              <span class="badge badge-primary">${g.category}</span>
+              <span style="font-size: 0.75rem; color: var(--color-text-muted);">
+                📅 Deadline: ${new Date(g.deadline).toLocaleDateString()}
+              </span>
+            </div>
+            <h3 class="gig-title">
+              <a href="pages/gig-details.html?id=${g.id}">${g.title}</a>
+            </h3>
+            <p class="gig-desc">${g.description}</p>
+            <div class="skill-tags" style="margin-bottom: 1rem;">
+              ${(g.requiredSkills || []).slice(0, 3).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+            </div>
+            <div class="gig-footer">
+              <div class="gig-budget-box">
+                <span class="gig-budget-label">Budget</span>
+                <span class="gig-budget-val">₹${g.budget.toLocaleString()}</span>
+              </div>
+              <a href="pages/gig-details.html?id=${g.id}" class="btn btn-outline-primary btn-sm">Details & Apply</a>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

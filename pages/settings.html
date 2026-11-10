@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings & Platform Management – Skilledcampus</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/components.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+
+  <header id="mainNavbar"></header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem; max-width: 800px;">
+    <!-- Page Header -->
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Account & Demo Settings ⚙️</h1>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+        Configure your account preferences, manage LocalStorage demo database, or report simulated disputes.
+      </p>
+    </div>
+
+    <!-- Active Profile Info -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Active Student Account</h3>
+      <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem;">
+        <div class="user-avatar" id="settAvatar" style="width: 56px; height: 56px; font-size: 1.4rem;">U</div>
+        <div>
+          <div style="font-weight: 700; font-size: 1.1rem;" id="settName">Arjun Mehta</div>
+          <div style="color: var(--color-text-muted); font-size: 0.85rem;" id="settEmail">arjun@campus.edu</div>
+          <div style="color: var(--color-primary); font-size: 0.8rem; font-weight: 600;" id="settCollege">Apex Institute of Technology</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.75rem;">
+        <a href="freelancer-profile.html" class="btn btn-secondary btn-sm">Edit Profile Information</a>
+        <button onclick="Auth.logout()" class="btn btn-secondary btn-sm" style="color: var(--color-danger);">Log Out</button>
+      </div>
+    </div>
+
+    <!-- Switch Demo Student User Profile (Easy Testing Feature) -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Switch Demo User Account (1-Click)</h3>
+      <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+        Instantly switch between student freelancer and client accounts to test applicant reviews, messages, and approvals:
+      </p>
+      <div id="switchUserList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Report Dispute / Problem (Demo Interface) -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Report a Problem or Dispute 🛡️</h3>
+      <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+        Campus honor council dispute resolution demo. Report scope disagreements, delay issues, or improper peer conduct:
+      </p>
+      <form id="disputeForm">
+        <div class="form-group">
+          <label class="form-label" for="disputeType">Dispute Category</label>
+          <select id="disputeType" class="form-control">
+            <option value="Project Scope Disagreement">Project Scope Disagreement</option>
+            <option value="Unresponsive Peer / Delay">Unresponsive Peer / Delay</option>
+            <option value="Deliverable Quality Issue">Deliverable Quality Issue</option>
+            <option value="Other Campus Concern">Other Campus Concern</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="disputeDetails">Details & Context</label>
+          <textarea id="disputeDetails" class="form-control" rows="3" placeholder="Describe what happened and how the council can help mediate..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-secondary btn-sm">Submit Report for Review</button>
+      </form>
+    </div>
+
+    <!-- LocalStorage Reset & Platform Limitations -->
+    <div class="card" style="border-color: #F87171; background: #FFFBFB;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #991B1B; margin-bottom: 0.5rem;">Database Maintenance</h3>
+      <p style="font-size: 0.85rem; color: #7F1D1D; margin-bottom: 1rem; line-height: 1.5;">
+        This prototype stores all mock students, gigs, active projects, messages, and reviews in your browser's LocalStorage. If you want to reset everything back to the clean initial demo seed data, use the button below.
+      </p>
+      <button onclick="handleResetDatabase()" class="btn btn-danger btn-sm">
+        Reset Database to Fresh Demo State 🔄
+      </button>
+    </div>
+  </main>
+
+  <footer id="mainFooter"></footer>
+
+  <!-- Scripts -->
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/validation.js"></script>
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script src="../JS/users.js"></script>
+  <script src="../JS/gigs.js"></script>
+  <script src="../JS/applications.js"></script>
+  <script src="../JS/projects.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/messages.js"></script>
+  <script src="../JS/search.js"></script>
+  <script src="../JS/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+
+      const user = Auth.getCurrentUser();
+      document.getElementById('settName').textContent = user.fullName;
+      document.getElementById('settEmail').textContent = user.email;
+      document.getElementById('settCollege').textContent = `${user.college} • ${user.course}`;
+
+      const av = document.getElementById('settAvatar');
+      if (user.profilePicture) {
+        av.innerHTML = `<img src="${user.profilePicture}">`;
+      } else {
+        av.textContent = user.fullName.charAt(0);
+      }
+
+      // Render Switch User List
+      const allUsers = Users.getAll();
+      const switchContainer = document.getElementById('switchUserList');
+      switchContainer.innerHTML = allUsers.map(u => {
+        const isCurrent = u.id === user.id;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.85rem; background:white; border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+            <div>
+              <strong>${u.fullName}</strong> <span style="font-size:0.8rem; color:var(--color-text-muted);">(${u.role || u.course})</span>
+              ${isCurrent ? `<span class="badge badge-primary" style="margin-left:0.4rem;">Current User</span>` : ''}
+            </div>
+            ${!isCurrent ? `
+              <button onclick="switchUser('${u.id}')" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:0.25rem 0.5rem;">
+                Switch to this user
+              </button>
+            ` : '<span></span>'}
+          </div>
+        `;
+      }).join('');
+    });
+
+    function switchUser(userId) {
+      const u = Users.getById(userId);
+      if (u) {
+        Auth.setCurrentUser(u);
+        showToast(`Switched user to ${u.fullName}!`, 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      }
+    }
+
+    function handleResetDatabase() {
+      if (confirm('Are you sure you want to restore the initial demo data? All custom gigs or edits will be reset to default.')) {
+        DB.resetDemoData();
+        alert('Database restored to default demo records!');
+        window.location.href = 'dashboard.html';
+      }
+    }
+
+    document.getElementById('disputeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('disputeType').value;
+      const details = document.getElementById('disputeDetails').value.trim();
+
+      if (!details) return;
+
+      const reports = Storage.get(DB.KEYS.REPORTS, []);
+      reports.push({
+        id: Storage.generateId('rep'),
+        type,
+        details,
+        userId: Auth.getCurrentUser().id,
+        timestamp: new Date().toISOString()
+      });
+      Storage.set(DB.KEYS.REPORTS, reports);
+
+      document.getElementById('disputeDetails').value = '';
+      showToast('Dispute logged in demo registry. Peer mediator notified.', 'success');
+    });
+  </script>
+</body>
+</html>
