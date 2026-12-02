@@ -2,6 +2,40 @@
    Skilledcampus - responsive.css (Media Queries & Breakpoints)
    ========================================================================== */
 
+/* Collapse Nav Links into Mobile/Tablet Drawer below 1100px */
+@media (max-width: 1100px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--color-bg-deep);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-lg);
+    gap: 0.5rem;
+    z-index: 200;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+}
+
 /* Tablets & Small Desktops (max-width: 1024px) */
 @media (max-width: 1024px) {
   .dashboard-grid {
@@ -20,6 +54,14 @@
   .chat-layout {
     grid-template-columns: 280px 1fr;
   }
+
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .problem-solution-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* Mobile Devices (max-width: 768px) */
@@ -28,33 +70,12 @@
     height: 64px;
   }
 
-  .nav-links {
-    display: none; /* Can be toggled or accessed via drawer/dropdown */
+  .brand-tag {
+    display: none;
   }
 
   .nav-links.mobile-open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
     top: 64px;
-    left: 0;
-    right: 0;
-    background: white;
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow-lg);
-    gap: 0.75rem;
-  }
-
-  .mobile-menu-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    font-size: 1.25rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
   }
 
   .quick-stats-grid {
@@ -108,5 +129,13 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .px-shape {
+    opacity: 0.45;
   }
 }

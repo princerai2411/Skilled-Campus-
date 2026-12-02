@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="../CSS/responsive.css">
   <style>
     .profile-banner {
-      background: linear-gradient(135deg, #FAF8F4 0%, #F5F3FF 100%);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(24, 4, 51, 0.94) 0%, rgba(55, 17, 110, 0.85) 100%);
+      border: 2px solid var(--color-primary);
+      box-shadow: var(--shadow-lg), var(--glow-cyan);
+      border-radius: var(--radius-md);
       padding: 2.5rem;
       margin-bottom: 2rem;
       display: flex;
@@ -32,15 +33,16 @@
       margin-top: 1rem;
     }
     .portfolio-card {
-      background: white;
+      background: var(--color-card-bg);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       overflow: hidden;
       transition: var(--transition);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
     }
     .portfolio-card:hover {
       transform: translateY(-3px);
+      border-color: var(--color-primary);
       box-shadow: var(--shadow-hover);
     }
     .portfolio-img {

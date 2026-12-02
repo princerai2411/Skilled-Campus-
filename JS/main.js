@@ -113,11 +113,14 @@ function renderCommonUI() {
           <a href="${pagesPrefix}dashboard.html" class="nav-link ${activePage === 'dashboard.html' ? 'active' : ''}">Dashboard</a>
           <a href="${pagesPrefix}browse-gigs.html" class="nav-link ${activePage === 'browse-gigs.html' ? 'active' : ''}">Explore Gigs</a>
           <a href="${pagesPrefix}browse-freelancers.html" class="nav-link ${activePage === 'browse-freelancers.html' ? 'active' : ''}">Find Talent</a>
-          <a href="${pagesPrefix}post-gig.html" class="nav-link ${activePage === 'post-gig.html' ? 'active' : ''}">+ Post a Gig</a>
-          <a href="${pagesPrefix}my-projects.html" class="nav-link ${activePage === 'my-projects.html' ? 'active' : ''}">My Projects</a>
+          <a href="${pagesPrefix}post-gig.html" class="nav-link ${activePage === 'post-gig.html' ? 'active' : ''}">+ Post Gig</a>
+          <a href="${pagesPrefix}my-projects.html" class="nav-link ${activePage === 'my-projects.html' ? 'active' : ''}">Projects</a>
         </div>
 
-        ${userSection}
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          ${userSection}
+          <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="document.getElementById('navLinks').classList.toggle('mobile-open')">☰</button>
+        </div>
       </div>
     `;
   }
